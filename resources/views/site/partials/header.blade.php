@@ -1,0 +1,105 @@
+@php
+use App\Services\Catalog;
+use App\Services\Content;
+use App\Services\Settings;
+
+$menu = Content::menu('header');
+$tree = Catalog::menuTree();
+$company = Settings::companyName();
+$logo = Settings::get('company_logo');
+$topbar = $isHome ?? false ? (Settings::get('topbar_text') ?: '') : '';
+$renderLink = function (array $item): string {
+    $href = $item['url'] ? link_url($item['url']) : '#';
+    $active = $item['url'] && !preg_match('#^https?://#', $item['url']) && is_active_path($item['url']) ? ' aria-current="page"' : '';
+    return '<a href="' . e($href) . '"' . $active . ($item['new_tab'] ? ' target="_blank" rel="noopener"' : '') . '>' . e($item['label']) . '</a>';
+};
+@endphp
+<header class="site-header" :class="{ 'is-stuck': scrolled }">
+  @if ($topbar)
+  <div class="topbar container"><span>{{ $topbar }}</span>@if ($l = Settings::get('topbar_link')) <a href="{{ link_url($l) }}">{{ Settings::get('topbar_link_label') ?: 'Mehr erfahren' }}</a>@endif</div>
+  @endif
+  <div class="container">
+    <nav class="nav-card" aria-label="Hauptnavigation">
+      <a class="brand" href="{!! url('/') !!}" aria-label="{{ $company }} – Startseite">
+        @if ($logo)<img src="{{ media_url($logo) }}" alt="{{ $company }}" width="150" height="48">@else<span class="brand-mark">{!! icon('sun') !!}</span><span class="brand-text">{{ $company }}</span>@endif
+      </a>
+      <ul class="nav-links">
+        @foreach ($menu as $item)
+          @if ($item['link_type'] === 'tours_dropdown' && $tree)
+          <li class="has-mega" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false">
+            <button type="button" class="nav-drop" :aria-expanded="open" @click="open = !open" @focus="open = true">{{ $item['label'] }} {!! icon('chevron-down', 'icon icon-xs') !!}</button>
+            <div class="mega" x-show="open" x-transition.origin.top x-cloak @click.outside="open = false">
+              <div class="mega-grid">
+                @foreach ($tree as $cat)
+                <div class="mega-col">
+                  <a class="mega-title" href="{!! url($cat['slug'] === 'spirituelle-reisen' ? 'spirituelle-reisen' : 'kategorie/' . $cat['slug']) !!}">{{ $cat['name'] }}</a>
+                  <ul>
+                    @foreach (array_slice($cat['tours'], 0, 6) as $t)<li><a href="{!! url('touren/' . $t['slug']) !!}">{{ $t['title'] }}</a></li>@endforeach
+                    @if (count($cat['tours']) > 6)<li><a class="more" href="{!! url('kategorie/' . $cat['slug']) !!}">Alle {!! count($cat['tours']) !!} anzeigen →</a></li>@endif
+                  </ul>
+                </div>
+                @endforeach
+              </div>
+              <div class="mega-foot"><a href="{!! url('ausfluege') !!}">Alle Ausflüge</a><a href="{!! url('safaris') !!}">Alle Safaris</a><a href="{!! url('spirituelle-reisen') !!}">Spirituelle Reisen</a></div>
+            </div>
+          </li>
+          @elseif ($item['children'])
+          <li class="has-drop" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false">
+            <button type="button" class="nav-drop" :aria-expanded="open" @click="open = !open">{{ $item['label'] }} {!! icon('chevron-down', 'icon icon-xs') !!}</button>
+            <ul class="dropdown" x-show="open" x-transition.origin.top x-cloak @click.outside="open = false">
+              @foreach ($item['children'] as $child)<li>{!! $renderLink($child) !!}</li>@endforeach
+            </ul>
+          </li>
+          @elseif ($item['link_type'] !== 'tours_dropdown')
+          <li>{!! $renderLink($item) !!}</li>
+          @endif
+        @endforeach
+      </ul>
+      <div class="nav-actions">
+        @if ($phone = Settings::get('company_phone'))<a class="nav-icon" href="tel:{{ preg_replace('/[^+\d]/', '', $phone) }}" aria-label="Anrufen: {{ $phone }}">{!! icon('phone') !!}</a>@endif
+        <button type="button" class="btn btn-primary btn-sm nav-cta" @click="openQuote()">Angebot anfordern</button>
+        <button type="button" class="nav-burger" @click="mobileNav = true" aria-label="Menü öffnen" :aria-expanded="mobileNav">{!! icon('menu') !!}</button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Mobile navigation: slides in from the side -->
+  <div class="mnav-backdrop" x-show="mobileNav" x-transition.opacity x-cloak @click="mobileNav = false"></div>
+  <aside class="mnav" :class="{ 'is-open': mobileNav }" aria-label="Mobiles Menü" x-cloak :inert="!mobileNav">
+    <div class="mnav-head">
+      <span class="brand-text">{{ $company }}</span>
+      <button type="button" class="nav-icon" @click="mobileNav = false" aria-label="Menü schließen">{!! icon('close') !!}</button>
+    </div>
+    <ul class="mnav-links">
+      @foreach ($menu as $item)
+        @if ($item['link_type'] === 'tours_dropdown' && $tree)
+        <li x-data="{ open: false }">
+          <button type="button" @click="open = !open" :aria-expanded="open">{{ $item['label'] }} {!! icon('chevron-down', 'icon icon-xs') !!}</button>
+          <div x-show="open" class="mnav-sub">
+            @foreach ($tree as $cat)
+            <div x-data="{ sub: false }">
+              <button type="button" class="mnav-cat" @click="sub = !sub">{{ $cat['name'] }} <span>{!! count($cat['tours']) !!}</span></button>
+              <ul x-show="sub">
+                @foreach ($cat['tours'] as $t)<li><a href="{!! url('touren/' . $t['slug']) !!}">{{ $t['title'] }}</a></li>@endforeach
+              </ul>
+            </div>
+            @endforeach
+          </div>
+        </li>
+        @elseif ($item['children'])
+        <li x-data="{ open: false }">
+          <button type="button" @click="open = !open">{{ $item['label'] }} {!! icon('chevron-down', 'icon icon-xs') !!}</button>
+          <ul x-show="open" class="mnav-sub">@foreach ($item['children'] as $child)<li>{!! $renderLink($child) !!}</li>@endforeach</ul>
+        </li>
+        @elseif ($item['link_type'] !== 'tours_dropdown')
+        <li>{!! $renderLink($item) !!}</li>
+        @endif
+      @endforeach
+    </ul>
+    <div class="mnav-foot">
+      <button type="button" class="btn btn-primary btn-block" @click="mobileNav = false; openQuote()">Angebot anfordern</button>
+      @if ($wa = whatsapp_link('Hallo, ich interessiere mich für Ihre Touren.'))<a class="btn btn-outline btn-block" href="{{ $wa }}" target="_blank" rel="noopener">{!! icon('whatsapp') !!} WhatsApp</a>@endif
+      @if ($email = Settings::get('company_email'))<a class="mnav-contact" href="mailto:{{ $email }}">{!! icon('mail') !!} {{ $email }}</a>@endif
+    </div>
+  </aside>
+</header>
