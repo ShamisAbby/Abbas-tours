@@ -17,7 +17,6 @@ class HomepageController extends AdminController
         'hero' => ['eyebrow', 'title', 'subtitle', 'image', 'button', 'tours', 'hero'],
         'search' => ['eyebrow', 'title'],
         'about' => ['eyebrow', 'title', 'body', 'image', 'image_2', 'button', 'checks'],
-        'categories' => ['eyebrow', 'title', 'subtitle'],
         'featured_zanzibar' => ['eyebrow', 'title', 'subtitle', 'button', 'tours'],
         'featured_safaris' => ['eyebrow', 'title', 'subtitle', 'button', 'tours'],
         'why_us' => ['eyebrow', 'title', 'subtitle', 'image', 'image_2', 'items'],

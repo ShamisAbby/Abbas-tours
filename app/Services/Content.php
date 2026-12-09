@@ -38,8 +38,18 @@ final class Content
 
     public static function homeSections(bool $visibleOnly = true): Collection
     {
-        // The old booking call-to-action band was retired; ignore any leftover row.
-        return HomeSection::query()->where('section_key', '!=', 'cta')->when($visibleOnly, fn ($q) => $q->where('is_visible', true))->orderBy('sort_order')->orderBy('id')->get();
+        // Retired sections (booking call-to-action, "Beliebte Reisearten") are ignored even if an old row exists;
+        // the destinations carousel takes the place of the categories section.
+        $rows = HomeSection::query()->when($visibleOnly, fn ($q) => $q->where('is_visible', true))->orderBy('sort_order')->orderBy('id')->get();
+        $catPos = $rows->search(fn ($r) => $r->section_key === 'categories');
+        $dest = $rows->first(fn ($r) => $r->section_key === 'destinations');
+        $rows = $rows->reject(fn ($r) => in_array($r->section_key, ['cta', 'categories'], true))->values();
+        if ($catPos !== false && $dest) {
+            $rows = $rows->reject(fn ($r) => $r->section_key === 'destinations')->values();
+            $rows->splice(min($catPos, $rows->count()), 0, [$dest]);
+        }
+
+        return $rows->values();
     }
 
     public static function page(string $slug): ?Page

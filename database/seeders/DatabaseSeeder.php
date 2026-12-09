@@ -159,7 +159,7 @@ class DatabaseSeeder extends Seeder
                 ['hero', 'Hero', 'Willkommen auf Sansibar', "Sansibar erleben\nTansania entdecken", 'Private Ausflüge auf der Gewürzinsel und Safaris in Tansanias Nationalparks – individuell geplant und persönlich betreut.', null, 'Touren entdecken', 'touren', ['secondary_label' => 'Angebot anfordern', 'show_badge' => true]],
                 ['search', 'Search bar', 'Ihre Reise, Ihr Tempo', 'Finden Sie Ihr Erlebnis', null, null, null, null, []],
                 ['about', 'About', 'Über uns', 'Reisen mit Herz und Ortskenntnis', null, '<p>[PLATZHALTER: Kurze Vorstellung des Unternehmens – wer Sie sind, seit wann Sie Touren anbieten und was Ihre Reisen besonders macht. Bitte im Admin unter „Homepage → About“ ersetzen.]</p><p>Wir planen private Ausflüge auf Sansibar und Safaris in Tansania – abgestimmt auf Ihre Wünsche, Ihr Tempo und Ihre Reisezeit.</p>', 'Mehr über uns', 'ueber-uns', ['checks' => ['Private Touren', 'Individuelle Planung', 'Persönliche Bestätigung']]],
-                ['categories', 'Top activities', 'Erlebnisse', 'Beliebte Reisearten', 'Strand, Kultur, Geschichte oder Safari – wählen Sie, was Sie begeistert.', null, null, null, []],
+                ['destinations', 'Popular destinations', 'Reiseziele', 'Beliebte Reiseziele', null, null, 'Alle Reiseziele', 'reiseziele', []],
                 ['featured_zanzibar', 'Featured Zanzibar tours', 'Private Ausflüge', 'Ausflüge auf Sansibar', 'Unsere beliebtesten Erlebnisse auf der Gewürzinsel – privat geführt.', null, 'Alle Ausflüge', 'ausfluege', []],
                 ['featured_safaris', 'Featured Tanzania safaris', 'Safaris in Tansania', 'Auf Safari in Tansania', 'Serengeti, Ngorongoro und mehr – Preise richten sich nach der Gruppengröße.', null, 'Alle Safaris', 'safaris', []],
                 ['why_us', 'Why choose us', 'Warum mit uns reisen', 'Ihr Erlebnis, persönlich geplant', 'Wir verbinden die Schönheit Sansibars und Tansanias mit einer Planung, die zu Ihnen passt.', null, null, null, ['items' => [
@@ -168,7 +168,6 @@ class DatabaseSeeder extends Seeder
                     ['icon' => 'heart', 'title' => 'Mit Respekt reisen', 'text' => 'Wir zeigen Ihnen Land und Leute mit Respekt vor Kultur, Glauben und Natur.'],
                     ['icon' => 'message', 'title' => 'Direkter Kontakt', 'text' => 'Fragen per E-Mail, Telefon oder WhatsApp – Sie erreichen uns direkt.'],
                 ]]],
-                ['destinations', 'Popular destinations', 'Reiseziele', 'Beliebte Reiseziele', null, null, 'Alle Reiseziele', 'reiseziele', []],
                 ['how_it_works', 'How it works', 'So einfach geht’s', 'In vier Schritten zu Ihrem Erlebnis', null, null, null, null, ['steps' => [
                     ['title' => 'Erlebnis wählen', 'text' => 'Stöbern Sie in unseren Ausflügen und Safaris oder schildern Sie uns Ihren Wunsch.'],
                     ['title' => 'Unverbindlich anfragen', 'text' => 'Wählen Sie Datum, Teilnehmer und Optionen – Sie sehen sofort den geschätzten Preis.'],
