@@ -10,7 +10,7 @@
       <div class="faq-group" id="{{ slugify($g) }}">
         <h2 class="sub-title">{{ $g }}</h2>
         <div class="accordion">
-          @foreach ($items as $f)<details class="acc-item"><summary>{{ $f['question'] }}{!! icon('plus', 'icon icon-sm') !!}</summary><div class="acc-body">{!! nl2br(e($f['answer'])) !!}</div></details>@endforeach
+          @foreach ($items as $f)<div class="acc-item" x-data="{ open: false }" :class="{ 'is-open': open }"><button type="button" class="acc-q" :aria-expanded="open" @click="open = !open">{{ $f['question'] }}<span class="pm" aria-hidden="true"><i></i><i></i></span></button><div class="collapse" :class="{ 'is-open': open }"><div><div class="acc-body">{!! nl2br(e($f['answer'])) !!}</div></div></div></div>@endforeach
         </div>
       </div>
       @endforeach

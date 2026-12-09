@@ -1,4 +1,4 @@
-<figure class="review-card">
+<figure class="review-card spot">
   <div class="stars" aria-label="{!! (int) $rv['rating'] !!} von 5 Sternen">@for ($i = 1; $i <= 5; $i++){!! icon('star', 'icon icon-sm' . ($i <= (int) $rv['rating'] ? ' is-filled' : '')) !!}@endfor</div>
   @if ($rv['title'])<h3 class="review-title">{{ $rv['title'] }}</h3>@endif
   <blockquote>{!! nl2br(e(str_limit($rv['body'], 420))) !!}</blockquote>

@@ -1,6 +1,6 @@
 @php $d = $s['data'];
 $tours = $s['tours']; @endphp
-<section class="hero" aria-label="Willkommen">
+<section class="hero spot on-dark" aria-label="Willkommen" data-spot>
   <div class="hero-bg">{!! picture($s['image'] ?: 'assets/img/scenes/hero-zanzibar.jpg', '', 'full', 'aria-hidden="true"', true) !!}</div>
   <div class="container hero-inner">
     <div class="hero-copy">

@@ -15,7 +15,7 @@
     </div>
     @endif
 
-    <form class="filters" method="get" x-data @change="$el.requestSubmit()">
+    <form class="filters" method="get" x-data @change="$el.requestSubmit()" data-flip-form>
       <label class="filter-search">{!! icon('search', 'icon icon-sm') !!}<input type="search" name="q" value="{{ $filters['q'] }}" placeholder="Tour, Ort oder Stichwort suchen" aria-label="Suche"></label>
       @if (empty($fixed['category']))
       <span class="select"><select name="kategorie" aria-label="Kategorie"><option value="">Alle Kategorien</option>@foreach ($categories as $c)<option value="{{ $c['slug'] }}"{!! $filters['category'] === $c['slug'] ? ' selected' : '' !!}>{{ $c['name'] }}</option>@endforeach</select>{!! icon('chevron-down', 'icon icon-xs') !!}</span>
@@ -26,10 +26,10 @@
       <noscript><button class="btn btn-primary btn-sm">Filtern</button></noscript>
     </form>
 
-    <p class="result-count">{{ $tours->total() }} {{ $tours->total() === 1 ? 'Erlebnis' : 'Erlebnisse' }} gefunden @if (array_filter([$filters['q'], empty($fixed['category']) ? $filters['category'] : '', $filters['destination'], $filters['duration']])) · <a href="{{ url()->current() }}">Filter zurücksetzen</a>@endif</p>
+    <p class="result-count" data-flip-count>{{ $tours->total() }} {{ $tours->total() === 1 ? 'Erlebnis' : 'Erlebnisse' }} gefunden @if (array_filter([$filters['q'], empty($fixed['category']) ? $filters['category'] : '', $filters['destination'], $filters['duration']])) · <a href="{{ url()->current() }}">Filter zurücksetzen</a>@endif</p>
 
     @if ($tours->isNotEmpty())
-    <div class="tour-grid">
+    <div class="tour-grid" data-flip-grid>
       @foreach ($tours as $t)@include('site.partials.tour_card', ['t' => $t])@endforeach
     </div>
     {{ $tours->links() }}

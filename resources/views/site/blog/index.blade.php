@@ -5,7 +5,7 @@
 <section class="section section-tight">
   <div class="container">
     <div class="blog-toolbar">
-      <nav class="pill-nav" aria-label="Blog-Kategorien">
+      <nav class="pill-nav" aria-label="Blog-Kategorien" data-indicator>
         <a href="{!! url('blog') !!}"{!! !$cat ? ' class="is-active" aria-current="page"' : '' !!}>Alle</a>
         @foreach ($categories->where('n', '>', 0) as $c)<a href="{!! url('blog/kategorie/' . $c['slug']) !!}"{!! $cat && $cat['id'] === $c['id'] ? ' class="is-active" aria-current="page"' : '' !!}>{{ $c['name'] }}</a>@endforeach
       </nav>

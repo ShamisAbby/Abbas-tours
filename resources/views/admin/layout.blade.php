@@ -58,7 +58,7 @@ $nav = [
 <div class="shell">
   <aside class="sidebar" :class="{ 'is-open': moreOpen }">
     <a class="sb-brand" href="{!! url('admin') !!}"><span class="sb-mark">{!! icon('sun') !!}</span><span><strong>{{ $company }}</strong><small>Admin dashboard</small></span></a>
-    <nav class="sb-nav" aria-label="Admin navigation">
+    <nav class="sb-nav" aria-label="Admin navigation" data-sb-nav>
       @foreach (array_filter(array_map(fn ($items) => array_filter($items, fn ($i) => $i[3] === null || admin_can($i[3])), $nav)) as $group => $items)
         @if ($group)<p class="sb-group">{{ $group }}</p>@endif
         @foreach ($items as [$href, $label, $ic, $perm, $badge])
@@ -146,7 +146,11 @@ $nav = [
   </div>
 </div>
 
-<div class="toast" x-show="toast.show" x-cloak x-transition x-text="toast.message" :class="toast.error ? 'is-error' : ''"></div>
+<div class="toast" x-show="toast.show" x-cloak x-transition role="status" :class="toast.error ? 'is-error' : ''" :style="`--toast-ms: ${toast.ms}ms`">
+  <span x-text="toast.message"></span>
+  <button type="button" class="toast-undo" x-show="toast.action" @click="toast.action && toast.action.run(); toast.show = false" x-text="toast.action ? toast.action.label : ''"></button>
+  <span class="toast-bar" x-show="toast.show" :key="toast.stamp"></span>
+</div>
 
 <script>window.ADMIN = { base: {!! json_encode(url('admin')) !!}, token: {!! json_encode(csrf_token()) !!} };</script>
 <script src="{!! vasset('js/admin.js') !!}"></script>

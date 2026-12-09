@@ -33,7 +33,7 @@ $countries = ['Deutschland', 'Österreich', 'Schweiz', 'Liechtenstein', 'Luxembu
     @else
     <form class="booking" method="post" action="{{ route('booking.store') }}" novalidate
           x-data="booking({{ json_encode($pricing) }}, {!! $startStep !!}, {{ json_encode(['participants' => (int) old('participants', max(2, (int) $tour['min_participants'])), 'options' => array_map('intval', (array) old('options', []))]) }})"
-          @submit="submitting = true">
+          :data-dir="dir" @submit="submitting = true">
       @csrf{!! form_guard() !!}
       <input type="hidden" name="_sk" value="{{ $submissionKey }}">
       <input type="hidden" name="tour_slug" value="{{ $tour['slug'] }}">
@@ -47,7 +47,7 @@ $countries = ['Deutschland', 'Österreich', 'Schweiz', 'Liechtenstein', 'Luxembu
       <div class="booking-grid">
         <div class="card booking-main">
           <!-- STEP 1 -->
-          <fieldset x-show="step === 1" x-ref="step1">
+          <fieldset x-show="step === 1" x-ref="step1" class="slide-in" x-transition:enter="slide-in" x-transition:enter-start="slide-from" x-transition:enter-end="slide-to">
             <legend class="block-title">Erlebnis auswählen</legend>
             <div class="selected-tour">
               {!! picture($tour['image'], $tour['title'], 'thumb') !!}
@@ -84,7 +84,7 @@ $countries = ['Deutschland', 'Österreich', 'Schweiz', 'Liechtenstein', 'Luxembu
           </fieldset>
 
           <!-- STEP 2 -->
-          <fieldset x-show="step === 2" x-cloak x-ref="step2">
+          <fieldset x-show="step === 2" x-cloak x-ref="step2" class="slide-in" x-transition:enter="slide-in" x-transition:enter-start="slide-from" x-transition:enter-end="slide-to">
             <legend class="block-title">Ihre Kontaktdaten</legend>
             <div class="form-grid">
               <label class="field field-full"><span>Vollständiger Name *</span><input name="name" required minlength="2" maxlength="150" autocomplete="name" value="{{ old('name') }}" class="{!! error_for('name') ? 'is-invalid' : '' !!}"><small class="field-error">{{ error_for('name') }}</small></label>
@@ -100,7 +100,7 @@ $countries = ['Deutschland', 'Österreich', 'Schweiz', 'Liechtenstein', 'Luxembu
           </fieldset>
 
           <!-- STEP 3 -->
-          <fieldset x-show="step === 3" x-cloak>
+          <fieldset x-show="step === 3" x-cloak class="slide-in" x-transition:enter="slide-in" x-transition:enter-start="slide-from" x-transition:enter-end="slide-to">
             <legend class="block-title">Prüfen & absenden</legend>
             <dl class="review-list">
               <div><dt>Erlebnis</dt><dd>{{ $tour['title'] }}</dd></div>
@@ -128,7 +128,7 @@ $countries = ['Deutschland', 'Österreich', 'Schweiz', 'Liechtenstein', 'Luxembu
           </dl>
           <div class="summary-total">
             <span>Geschätzter Gesamtpreis</span>
-            <strong x-text="quote.total !== null ? eur(quote.total) : 'Preis auf Anfrage'"></strong>
+            <strong x-text="quote.total !== null ? eur(shownTotal) : 'Preis auf Anfrage'"></strong>
           </div>
           <p class="muted small" x-show="quote.tierLabel" x-text="quote.tierLabel"></p>
           <p class="muted small" x-show="quote.onRequest">Wir senden Ihnen den genauen Preis mit unserer Bestätigung.</p>

@@ -19,8 +19,8 @@ $scenes = ['stone-town', 'beach', 'savanna', 'ngorongoro', 'kilimanjaro', 'dhow'
       {!! picture($d['image'] ?: 'assets/img/scenes/' . $scenes[$i % count($scenes)] . '.jpg', $d['name'], 'medium') !!}
       <span class="cover-body">
         <span class="cover-name">{{ $d['name'] }}</span>
-        <span class="cover-count">{!! (int) $d['tour_count'] > 0 ? (int) $d['tour_count'] . ((int) $d['tour_count'] === 1 ? ' Tour' : ' Touren') : e($d['region'] === 'tanzania' ? 'Tansania' : 'Sansibar') !!}</span>
-        <span class="cover-arrow">{!! icon('arrow-up-right') !!}</span>
+        <span class="cover-count">{!! (int) $d['tour_count'] > 0 ? '<span data-count="' . (int) $d['tour_count'] . '">' . (int) $d['tour_count'] . '</span>' . ((int) $d['tour_count'] === 1 ? ' Tour' : ' Touren') : e($d['region'] === 'tanzania' ? 'Tansania' : 'Sansibar') !!}</span>
+        <span class="cover-arrow xbtn" aria-hidden="true"><span class="xbtn-icon">{!! icon('arrow-up-right') !!}</span><span class="xbtn-label">Ansehen</span></span>
       </span>
     </a>
     @endforeach

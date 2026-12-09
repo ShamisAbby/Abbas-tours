@@ -23,7 +23,7 @@ $renderLink = function (array $item): string {
       <a class="brand" href="{!! url('/') !!}" aria-label="{{ $company }} – Startseite">
         @if ($logo)<img src="{{ media_url($logo) }}" alt="{{ $company }}" width="150" height="48">@else<span class="brand-mark">{!! icon('sun') !!}</span><span class="brand-text">{{ $company }}</span>@endif
       </a>
-      <ul class="nav-links">
+      <ul class="nav-links" data-indicator>
         @foreach ($menu as $item)
           @if ($item['link_type'] === 'tours_dropdown' && $tree)
           <li class="has-mega" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false">
@@ -58,7 +58,7 @@ $renderLink = function (array $item): string {
       <div class="nav-actions">
         @if ($phone = Settings::get('company_phone'))<a class="nav-icon" href="tel:{{ preg_replace('/[^+\d]/', '', $phone) }}" aria-label="Anrufen: {{ $phone }}">{!! icon('phone') !!}</a>@endif
         <button type="button" class="btn btn-primary btn-sm nav-cta" @click="openQuote()">Angebot anfordern</button>
-        <button type="button" class="nav-burger" @click="mobileNav = true" aria-label="Menü öffnen" :aria-expanded="mobileNav">{!! icon('menu') !!}</button>
+        <button type="button" class="nav-burger" @click="mobileNav = !mobileNav" aria-label="Menü" :aria-expanded="mobileNav"><span class="burger" :class="{ 'is-open': mobileNav }" aria-hidden="true"><i></i><i></i><i></i></span></button>
       </div>
     </nav>
   </div>

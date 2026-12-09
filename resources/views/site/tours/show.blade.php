@@ -54,7 +54,7 @@ $bookUrl = route('booking.create', ['tour' => $tour['slug']]);
       <div class="lightbox" x-show="open" x-cloak x-transition.opacity @keydown.left.window="open && prev()" @keydown.right.window="open && next()" role="dialog" aria-modal="true" aria-label="Bildergalerie">
         <button type="button" class="lightbox-close" @click="open = false" aria-label="Schließen">{!! icon('close') !!}</button>
         <button type="button" class="lightbox-nav is-prev" @click="prev()" aria-label="Vorheriges Bild">{!! icon('chevron-left') !!}</button>
-        <figure><img :src="items[index].src" :alt="items[index].alt"><figcaption x-text="`${index + 1} / ${items.length}`"></figcaption></figure>
+        <figure><img :src="items[index].src" :alt="items[index].alt" :style="`transform: translateX(${shift}px); opacity: ${shift ? 0 : 1}`"><figcaption x-text="`${index + 1} / ${items.length}`"></figcaption></figure>
         <button type="button" class="lightbox-nav is-next" @click="next()" aria-label="Nächstes Bild">{!! icon('chevron-right') !!}</button>
       </div>
     </div>
@@ -64,7 +64,7 @@ $bookUrl = route('booking.create', ['tour' => $tour['slug']]);
 <section class="section section-tight">
   <div class="container tour-layout">
     <div class="tour-main">
-      <nav class="tour-tabs" aria-label="Abschnitte">
+      <nav class="tour-tabs" aria-label="Abschnitte" data-indicator data-spy>
         <a href="#ueberblick">Überblick</a>
         @if ($itinerary->isNotEmpty())<a href="#reiseverlauf">Reiseverlauf</a>@endif
         <a href="#leistungen">Leistungen</a>
@@ -100,9 +100,9 @@ $bookUrl = route('booking.create', ['tour' => $tour['slug']]);
           <li x-data="{ open: {!! $i === 0 ? 'true' : 'false' !!} }" :class="{ 'is-open': open }">
             <button type="button" class="timeline-head" @click="open = !open" :aria-expanded="open">
               <span class="timeline-day">{!! count($itinerary) > 1 && preg_match('/Tag/', (string) $tour['duration']) ? 'Tag ' . (int) $day['day_number'] : str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) !!}</span>
-              <span class="timeline-title">{{ $day['title'] }}</span>{!! icon('chevron-down', 'icon icon-sm') !!}
+              <span class="timeline-title">{{ $day['title'] }}</span><span class="pm" aria-hidden="true"><i></i><i></i></span>
             </button>
-            <div class="timeline-body" x-show="open"><p>{!! nl2br(e($day['description'])) !!}</p></div>
+            <div class="collapse" :class="{ 'is-open': open }"><div><div class="timeline-body"><p>{!! nl2br(e($day['description'])) !!}</p></div></div></div>
           </li>
           @endforeach
         </ol>
@@ -154,7 +154,7 @@ $bookUrl = route('booking.create', ['tour' => $tour['slug']]);
         <h2 class="block-title">Häufige Fragen</h2>
         <div class="accordion">
           @foreach ($faqs as $f)
-          <details class="acc-item"><summary>{{ $f['question'] }}{!! icon('plus', 'icon icon-sm') !!}</summary><div class="acc-body">{!! nl2br(e($f['answer'])) !!}</div></details>
+          <div class="acc-item" x-data="{ open: false }" :class="{ 'is-open': open }"><button type="button" class="acc-q" :aria-expanded="open" @click="open = !open">{{ $f['question'] }}<span class="pm" aria-hidden="true"><i></i><i></i></span></button><div class="collapse" :class="{ 'is-open': open }"><div><div class="acc-body">{!! nl2br(e($f['answer'])) !!}</div></div></div></div>
           @endforeach
         </div>
       </div>
@@ -169,7 +169,7 @@ $bookUrl = route('booking.create', ['tour' => $tour['slug']]);
     </div>
 
     <aside class="tour-aside">
-      <div class="book-card">
+      <div class="book-card spot">
         <p class="book-price">
           @if ($tour['from_price'])<small>ab</small> <strong>{{ money($tour['from_price']) }}</strong> <small>pro Person</small>@else<strong>Preis auf Anfrage</strong>@endif
         </p>

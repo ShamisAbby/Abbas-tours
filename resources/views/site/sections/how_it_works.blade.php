@@ -8,7 +8,7 @@
     </div>
     <ol class="steps">
       @foreach ($steps as $i => $st)
-      <li class="step reveal">
+      <li class="step spot reveal">
         <span class="step-num">{!! str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) !!}</span>
         <h3 class="step-title">{{ $st['title'] ?? '' }}</h3>
         <p>{{ $st['text'] ?? '' }}</p>

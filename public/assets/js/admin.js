@@ -17,9 +17,10 @@
       moreOpen: false,
       confirm: { open: false, title: '', message: '', label: 'Confirm', danger: true, form: null, submitter: null },
       picker: { open: false, items: [], q: '', loading: false, uploading: false, target: null },
-      toast: { show: false, message: '', error: false },
+      toast: { show: false, message: '', error: false, action: null, ms: 3500, stamp: 0 },
 
       init() {
+        window.adminNotify = (m, e, a) => this.notify(m, e, a);
         // Any form with data-confirm shows a styled confirmation dialog before submitting.
         document.addEventListener('submit', (e) => {
           const form = e.target;
@@ -56,10 +57,12 @@
         }
         form.requestSubmit ? form.requestSubmit() : form.submit();
       },
-      notify(message, error = false) {
-        this.toast = { show: true, message, error };
+      // notify(message, isError, { label, run }) — an optional action (e.g. Undo) stays on screen a little longer.
+      notify(message, error = false, action = null) {
+        const ms = action ? 8000 : 3500;
+        this.toast = { show: true, message, error, action, ms, stamp: Date.now() };
         clearTimeout(this._t);
-        this._t = setTimeout(() => (this.toast.show = false), 3500);
+        this._t = setTimeout(() => (this.toast.show = false), ms);
       },
 
       // ---- media picker ----
@@ -186,4 +189,68 @@
     });
   }
   document.addEventListener('DOMContentLoaded', initEditors);
+
+  /* ---------- Motion helpers ---------- */
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* FLIP re-order: record positions, let the caller change the DOM/state, animate every moved child from old to new. */
+  window.flipList = function (container, mutate) {
+    const kids = () => Array.from(container.children).filter((c) => c.dataset.id);
+    const first = new Map(kids().map((c) => [c.dataset.id, c.getBoundingClientRect().top]));
+    kids().forEach((c) => c.getAnimations().forEach((a) => a.cancel()));
+    mutate();
+    const run = () => {
+      if (reduce) return;
+      kids().forEach((c) => {
+        const dy = first.get(c.dataset.id) - c.getBoundingClientRect().top;
+        if (Math.abs(dy) > 1) c.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      });
+    };
+    window.Alpine && Alpine.nextTick ? Alpine.nextTick(run) : requestAnimationFrame(run);
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    /* Number counter for dashboard stat values (the real number is already in the HTML). */
+    if (!reduce && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        const el = en.target, raw = el.textContent.trim();
+        if (!/^[\d.,]+$/.test(raw)) return;
+        const to = parseFloat(raw.replace(/,/g, '')); if (!isFinite(to) || to === 0) return;
+        const f = new Intl.NumberFormat('en-US'), t0 = performance.now(), dur = Math.min(1400, 500 + to * 8);
+        const tick = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = f.format(Math.round(to * (1 - Math.pow(1 - k, 4)))); if (k < 1) requestAnimationFrame(tick); else el.textContent = raw; };
+        requestAnimationFrame(tick);
+      }), { threshold: 0.5 });
+      document.querySelectorAll('.stat-value').forEach((el) => io.observe(el));
+    }
+
+    /* Mouse spotlight on stat cards. */
+    if (!reduce && matchMedia('(hover: hover)').matches) {
+      document.addEventListener('pointermove', (e) => {
+        const c = e.target.closest && e.target.closest('.stat-card, .spot');
+        if (!c) return;
+        const r = c.getBoundingClientRect();
+        c.style.setProperty('--sx', (e.clientX - r.left) + 'px'); c.style.setProperty('--sy', (e.clientY - r.top) + 'px');
+      }, { passive: true });
+    }
+
+    /* Sidebar: one sliding highlight that glides between items on hover/focus and rests on the active page. */
+    const nav = document.querySelector('[data-sb-nav]');
+    if (nav) {
+      const ind = document.createElement('span'); ind.className = 'sb-ind'; ind.setAttribute('aria-hidden', 'true'); nav.prepend(ind);
+      const links = Array.from(nav.querySelectorAll('a'));
+      const place = (a) => {
+        if (!a) { nav.classList.remove('has-ind'); return; }
+        const r = a.getBoundingClientRect(), n = nav.getBoundingClientRect();
+        ind.style.setProperty('--iy', (r.top - n.top + nav.scrollTop) + 'px'); ind.style.setProperty('--ih', r.height + 'px');
+        nav.classList.add('has-ind');
+      };
+      const rest = () => place(nav.querySelector('a.is-active'));
+      links.forEach((a) => { a.addEventListener('pointerenter', () => place(a)); a.addEventListener('focus', () => place(a)); a.addEventListener('blur', rest); });
+      nav.addEventListener('pointerleave', rest);
+      ind.style.transition = 'none'; rest(); requestAnimationFrame(() => requestAnimationFrame(() => { ind.style.transition = ''; }));
+      addEventListener('resize', rest, { passive: true });
+    }
+  });
 })();

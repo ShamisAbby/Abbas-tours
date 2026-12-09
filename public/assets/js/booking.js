@@ -8,6 +8,23 @@ document.addEventListener('alpine:init', () => {
     people: Math.min(Math.max(initial.participants || cfg.min, cfg.min), cfg.max),
     selected: initial.options || [],
     submitting: false,
+    dir: 'next',
+    shownTotal: 0,
+    init() {
+      this.$watch('step', (n, o) => { this.dir = n > o ? 'next' : 'prev'; });
+      // Number counter: the total eases to its new value (interruptible: each change restarts from the current display).
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let raf = 0;
+      const tween = (to) => {
+        cancelAnimationFrame(raf);
+        if (to === null || reduce) { this.shownTotal = to || 0; return; }
+        const from = this.shownTotal, t0 = performance.now(), dur = 600;
+        const tick = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); this.shownTotal = from + (to - from) * e; if (k < 1) raf = requestAnimationFrame(tick); else this.shownTotal = to; };
+        raf = requestAnimationFrame(tick);
+      };
+      this.shownTotal = this.quote.total || 0;
+      this.$watch('quote.total', (v) => tween(v));
+    },
     today: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10),
     eur,
 

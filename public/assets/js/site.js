@@ -127,10 +127,16 @@
     }));
 
     Alpine.data('lightbox', (items) => ({
-      items, index: 0, open: false,
+      items, index: 0, open: false, shift: 0,
       show(i) { this.index = i; this.open = true; },
-      next() { this.index = (this.index + 1) % this.items.length; },
-      prev() { this.index = (this.index - 1 + this.items.length) % this.items.length; },
+      // Slide direction: the old image leaves the way the user is going, the new one enters from that side.
+      go(delta) {
+        if (reduceMotion) { this.index = (this.index + delta + this.items.length) % this.items.length; return; }
+        this.shift = -delta * 60;
+        setTimeout(() => { this.index = (this.index + delta + this.items.length) % this.items.length; this.shift = delta * 60; requestAnimationFrame(() => requestAnimationFrame(() => { this.shift = 0; })); }, 180);
+      },
+      next() { this.go(1); },
+      prev() { this.go(-1); },
     }));
   });
 

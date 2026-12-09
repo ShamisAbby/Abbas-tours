@@ -18,9 +18,9 @@ $iconFor = fn (string $slug) => match (true) {
       </div>
       @if ($s['subtitle'])<p class="section-lead">{{ $s['subtitle'] }}</p>@endif
     </div>
-    <div class="cat-grid">
-      @foreach ($cats->take(8)->values() as $i => $c)
-      <a class="cat-card reveal{!! $i === 0 ? ' is-large' : '' !!}" href="{!! url($c['slug'] === 'spirituelle-reisen' ? 'spirituelle-reisen' : 'kategorie/' . $c['slug']) !!}">
+    <div class="cat-grid" data-expand>
+      @foreach ($cats->take(6)->values() as $i => $c)
+      <a class="cat-card spot on-dark reveal{!! $i === 0 ? ' is-large is-open' : '' !!}" href="{!! url($c['slug'] === 'spirituelle-reisen' ? 'spirituelle-reisen' : 'kategorie/' . $c['slug']) !!}">
         {!! picture($c['image'] ?: 'assets/img/scenes/' . (['beach', 'stone-town', 'savanna', 'dhow', 'kilimanjaro', 'spiritual', 'ngorongoro', 'spice'][$i % 8]) . '.jpg', '', 'thumb', 'aria-hidden="true"') !!}
         <span class="cat-icon">{!! icon($iconFor($c['slug'])) !!}</span>
         <span class="cat-name">{{ $c['name'] }}</span>

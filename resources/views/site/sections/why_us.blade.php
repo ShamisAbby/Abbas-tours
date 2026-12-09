@@ -11,7 +11,7 @@
       @if ($s['subtitle'])<p class="section-lead">{{ $s['subtitle'] }}</p>@endif
       <div class="feature-grid">
         @foreach ($items as $it)
-        <div class="feature">
+        <div class="feature spot">
           <span class="feature-icon">{!! icon($it['icon'] ?? 'check', 'icon icon-lg') !!}</span>
           <h3 class="feature-title">{{ $it['title'] ?? '' }}</h3>
           <p>{{ $it['text'] ?? '' }}</p>
