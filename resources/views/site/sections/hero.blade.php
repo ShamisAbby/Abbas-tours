@@ -27,10 +27,10 @@ $tours = $s['tours']; @endphp
       <article class="hero-tour">
         <a href="{!! url('touren/' . $t['slug']) !!}" class="hero-tour-img" tabindex="-1" aria-hidden="true">{!! picture($t['image'], $t['title'], 'thumb') !!}</a>
         <div class="hero-tour-body">
-          <p class="hero-tour-meta">{!! icon('pin', 'icon icon-xs') !!}{{ $t['destination_name'] ?: ($t['region'] === 'tanzania' ? 'Tansania' : 'Sansibar') }}</p>
+          <p class="hero-tour-meta"><span>{!! icon('pin', 'icon icon-xs') !!}{{ $t['destination_name'] ?: ($t['region'] === 'tanzania' ? 'Tansania' : 'Sansibar') }}</span>@if (!empty($t['duration']))<span>{!! icon('clock', 'icon icon-xs') !!}{{ $t['duration'] }}</span>@endif</p>
           <h2 class="hero-tour-title"><a href="{!! url('touren/' . $t['slug']) !!}">{{ $t['title'] }}</a></h2>
           <div class="hero-tour-foot">
-            <span>{!! $t['from_price'] ? 'ab ' . e(money($t['from_price'])) : 'Preis auf Anfrage' !!}</span>
+            <span class="hero-tour-price">{!! $t['from_price'] ? '<small>ab</small> ' . e(money($t['from_price'])) : 'Preis auf Anfrage' !!}</span>
             <a class="btn btn-light btn-xs" href="{!! url('touren/' . $t['slug']) !!}">Details</a>
           </div>
         </div>
