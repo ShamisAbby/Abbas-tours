@@ -19,7 +19,7 @@ class PublicSiteTest extends TestCase
     {
         $this->seed(DatabaseSeeder::class);
         foreach (['/', '/ausfluege', '/safaris', '/spirituelle-reisen', '/touren', '/reiseziele', '/blog', '/bewertungen', '/haeufige-fragen', '/kontakt', '/buchen', '/buchung/status', '/ueber-uns', '/impressum', '/datenschutz', '/agb'] as $url) {
-            $this->get($url)->assertOk()->assertSee('lang="de"', false)->assertSee('Website entwickelt von Shamis Aziz');
+            $this->get($url)->assertOk()->assertSee('lang="de"', false)->assertSee('Website entwickelt von <a href="https://shamisaziz.com"', false)->assertSee('>Shamis Aziz</a>', false);
         }
         $this->get('/gibt-es-nicht')->assertNotFound()->assertSee('Seite nicht gefunden');
     }
