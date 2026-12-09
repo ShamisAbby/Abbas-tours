@@ -22,8 +22,25 @@ $selected = array_map('intval', (array) ($d['tour_ids'] ?? []));
         @if ($has('body')){!! f_editor('body', 'Text', $s['body'], 'Replace the placeholder with your real company introduction', true) !!}@endif
         @if ($has('checks')){!! f_textarea('checks', 'Check-mark points', implode("\n", (array) ($d['checks'] ?? [])), 3, 'one per line') !!}@endif
         @if ($has('button'))<div class="form-grid">{!! f_text('button_label', 'Button label', $s['button_label']) !!}{!! f_text('button_url', 'Button link', $s['button_url'], [], 'e.g. touren, safaris, kontakt') !!}</div>@endif
-        @if ($has('hero'))<div class="form-grid">{!! f_text('secondary_label', 'Second button ("Angebot anfordern" popup)', $d['secondary_label'] ?? '') !!}{!! f_switch('show_badge', 'Show the rotating "Jetzt buchen" badge', !empty($d['show_badge'])) !!}</div>@endif
+        @if ($has('hero'))<div class="form-grid">{!! f_text('secondary_label', 'Second button ("Angebot anfordern" popup)', $d['secondary_label'] ?? '') !!}</div>@endif
       </div>
+
+      @if ($has('hero'))
+      <div class="card" x-data="galleryField({{ json_encode(array_map(fn ($x) => ['path' => $x['path'], 'thumb' => media_variant($x['path'], 'thumb'), 'alt' => ''], array_values(array_filter((array) ($d['slides'] ?? []), fn ($x) => is_array($x) && !empty($x['path']))))) }})">
+        <h2 class="card-title">More hero images (fading slideshow)</h2>
+        <p class="muted small">The main image (right column) is shown first. Add up to 8 more here and the hero fades smoothly from one to the next every few seconds. Use wide, bright photos (1800 px or more).</p>
+        <div class="gallery-list">
+          <template x-for="(it, i) in items" :key="it.path + i">
+            <div class="gallery-item">
+              <img :src="it.thumb" alt="">
+              <input type="hidden" :name="`slides[${i}][path]`" :value="it.path">
+              <div class="gi-bar"><button type="button" class="icon-btn" @click="move(i, -1)">{!! icon('chevron-left', 'icon icon-xs') !!}</button><button type="button" class="icon-btn" @click="move(i, 1)">{!! icon('chevron-right', 'icon icon-xs') !!}</button><button type="button" class="icon-btn is-danger" @click="remove(i)" style="margin-left:auto">{!! icon('trash', 'icon icon-xs') !!}</button></div>
+            </div>
+          </template>
+          <button type="button" class="add-tile" @click="items.length < 8 && add()">{!! icon('plus') !!} Add photos</button>
+        </div>
+      </div>
+      @endif
 
       @if ($has('items'))
       <div class="card" x-data="repeater({{ json_encode($d['items'] ?? []) }}, { icon: 'check', title: '', text: '' })">

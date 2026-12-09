@@ -1162,3 +1162,8 @@ h1, h2, h3, h4 { font-family: var(--f-display); letter-spacing: -.015em; }
 .hero .eyebrow { font-size: clamp(1.5rem, 1rem + 1.2vw, 2rem); }
 .eyebrow .icon { width: 1.05rem; height: 1.05rem; }
 .credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; transition: color .25s var(--ease); } .credit a:hover { color: #fff; }
+
+/* Hero slideshow: stacked images that cross-fade */
+.hero-bg .hero-slide { opacity: 0; transition: opacity 1.6s ease-in-out; }
+.hero-bg .hero-slide.is-on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .hero-bg .hero-slide { transition: none; } }

@@ -134,6 +134,15 @@
       },
     }));
 
+    /* Hero background slideshow: cross-fades between the images chosen in the admin. */
+    Alpine.data('heroSlides', (count) => ({
+      cur: 0, count,
+      init() {
+        if (reduceMotion || count < 2) return;
+        setInterval(() => { if (!document.hidden) this.cur = (this.cur + 1) % this.count; }, 6500);
+      },
+    }));
+
     Alpine.data('lightbox', (items) => ({
       items, index: 0, open: false, shift: 0,
       show(i) { this.index = i; this.open = true; },

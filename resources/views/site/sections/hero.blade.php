@@ -1,7 +1,14 @@
 @php $d = $s['data'];
 $tours = $s['tours']; @endphp
 <section class="hero spot on-dark" aria-label="Willkommen" data-spot>
-  <div class="hero-bg">{!! picture($s['image'] ?: 'assets/img/scenes/hero-zanzibar.jpg', '', 'full', 'aria-hidden="true"', true) !!}</div>
+  @php
+    $slides = array_values(array_filter(array_merge([$s['image'] ?: 'assets/img/scenes/hero-zanzibar.jpg'], array_map(fn ($x) => is_array($x) ? ($x['path'] ?? '') : (string) $x, (array) ($d['slides'] ?? [])))));
+  @endphp
+  <div class="hero-bg" @if (count($slides) > 1) x-data="heroSlides({{ count($slides) }})" @endif>
+    @foreach ($slides as $i => $path)
+    {!! picture($path, '', 'full', 'aria-hidden="true" class="hero-slide' . ($i === 0 ? ' is-on' : '') . '"' . (count($slides) > 1 ? ' :class="{ \'is-on\': cur === ' . $i . ' }"' : ''), $i === 0) !!}
+    @endforeach
+  </div>
   <div class="container hero-inner">
     <div class="hero-copy">
       @if ($s['eyebrow'])<p class="eyebrow eyebrow-light">{!! icon('sun', 'icon icon-sm') !!}{{ $s['eyebrow'] }}</p>@endif

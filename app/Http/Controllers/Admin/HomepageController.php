@@ -62,7 +62,11 @@ class HomepageController extends AdminController
         }
         if (in_array('hero', $fields, true)) {
             $data['secondary_label'] = mb_substr((string) $r->input('secondary_label', ''), 0, 80);
-            $data['show_badge'] = $r->boolean('show_badge');
+            unset($data['show_badge']);
+            $data['slides'] = array_slice(array_values(array_filter(array_map(
+                fn ($i) => ['path' => mb_substr((string) ($i['path'] ?? ''), 0, 255), 'alt' => ''],
+                array_filter((array) $r->input('slides', []), 'is_array')
+            ), fn ($i) => $i['path'] !== '' && ! str_contains($i['path'], '..'))), 0, 8);
         }
         if (in_array('checks', $fields, true)) {
             $data['checks'] = array_slice(lines_to_array((string) $r->input('checks', '')), 0, 6);
