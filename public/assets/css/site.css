@@ -1167,3 +1167,26 @@ h1, h2, h3, h4 { font-family: var(--f-display); letter-spacing: -.015em; }
 .hero-bg .hero-slide { opacity: 0; transition: opacity 1.6s ease-in-out; }
 .hero-bg .hero-slide.is-on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .hero-bg .hero-slide { transition: none; } }
+
+/* ---------------- Nav dropdowns v2 ---------------- */
+.site-header .has-mega, .site-header .has-drop { position: relative !important; }
+.site-header .nav-links > li > .nav-drop .icon { transition: transform .3s var(--ease); }
+.site-header .nav-links > li > .nav-drop[aria-expanded="true"] .icon { transform: rotate(180deg); }
+.site-header .mega, .site-header .dropdown { top: calc(100% + 14px); background: #fff; border: 1px solid rgba(60, 33, 12, .08); border-radius: 18px; box-shadow: 0 30px 60px -24px rgba(40, 20, 4, .45), 0 8px 18px -10px rgba(40, 20, 4, .2); color: var(--ink); text-align: left; }
+.site-header .mega { left: 50%; right: auto; transform: translateX(-30%); width: max-content; min-width: 560px; max-width: min(880px, calc(100vw - 40px)); padding: 24px 26px 16px; }
+.site-header .dropdown { left: 0; min-width: 250px; padding: 8px; }
+.site-header .mega::before, .site-header .dropdown::before { top: -16px; height: 16px; }
+.site-header .mega::after, .site-header .dropdown::after { content: ""; position: absolute; top: -7px; width: 14px; height: 14px; background: #fff; border-left: 1px solid rgba(60, 33, 12, .08); border-top: 1px solid rgba(60, 33, 12, .08); transform: rotate(45deg); border-radius: 3px 0 0 0; }
+.site-header .mega::after { left: calc(30% + 28px); }
+.site-header .dropdown::after { left: 28px; }
+.site-header .mega-grid { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 22px 30px; }
+.site-header .mega-title { font-family: var(--f-display); font-weight: 800; font-size: 1rem; color: var(--brand-ink); padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.site-header .mega li a { padding: 7px 10px; margin: 0 -10px; border-radius: 8px; color: var(--ink-2); transition: background .2s var(--ease), color .2s var(--ease), padding-left .25s var(--ease); }
+.site-header .mega li a:hover { background: var(--cream); color: var(--brand-ink); padding-left: 14px; }
+.site-header .mega li a.more { color: var(--brand-ink); font-weight: 700; }
+.site-header .mega-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.site-header .mega-foot a { padding: 8px 14px; border-radius: 999px; background: var(--cream); color: var(--brand-ink); font-weight: 700; font-size: .92rem; text-decoration: none; transition: background .2s var(--ease), color .2s var(--ease); }
+.site-header .mega-foot a:hover { background: var(--brand); color: #fff; }
+.site-header .dropdown a { padding: 10px 14px; border-radius: 10px; font-weight: 600; transition: background .2s var(--ease), color .2s var(--ease), padding-left .25s var(--ease); }
+.site-header .dropdown a:hover { padding-left: 18px; }
+@media (max-width: 1180px) { .site-header .mega { min-width: 480px; } }
