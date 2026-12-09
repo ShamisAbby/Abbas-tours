@@ -12,12 +12,6 @@ $tours = $s['tours']; @endphp
         @if (!empty($d['secondary_label']))<button type="button" class="btn btn-ghost-light" @click="openQuote()">{{ $d['secondary_label'] }}</button>@endif
       </div>
     </div>
-    @if (!empty($d['show_badge']))
-    <a class="hero-badge" href="{{ route('booking.create') }}">
-      <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="badge-circle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#badge-circle">JETZT BUCHEN • JETZT BUCHEN • JETZT BUCHEN •</textPath></text></svg>
-      <span class="sr-only">Jetzt buchen</span>{!! icon('arrow-up-right') !!}
-    </a>
-    @endif
   </div>
   @if ($tours->isNotEmpty())
   <div class="hero-tours" x-data="slider({ autoplay: 5000 })">
