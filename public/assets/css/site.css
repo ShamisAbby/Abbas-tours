@@ -1190,3 +1190,14 @@ h1, h2, h3, h4 { font-family: var(--f-display); letter-spacing: -.015em; }
 .site-header .dropdown a { padding: 10px 14px; border-radius: 10px; font-weight: 600; transition: background .2s var(--ease), color .2s var(--ease), padding-left .25s var(--ease); }
 .site-header .dropdown a:hover { padding-left: 18px; }
 @media (max-width: 1180px) { .site-header .mega { min-width: 480px; } }
+
+/* ---------------- Headings: Sherborne Medium Display (falls back to Playfair Display until the licensed font files are uploaded) ---------------- */
+@font-face { font-family: "Playfair Display"; src: url("../fonts/playfair-display-latin-500.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Playfair Display"; src: url("../fonts/playfair-display-latin-ext-500.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F, U+A720-A7FF; }
+:root { --f-heading: "Sherborne Medium Display", "Playfair Display", Georgia, "Times New Roman", serif; --f-cond: var(--f-heading); --f-display: var(--f-heading); }
+h1, h2, h3, h4, h5, h6, .hero-title, .page-title, .h-display, .tour-title, .dest-title, .cover-name, .cover-title, .hero-tour-title, .tour-card-title, .cat-name, .feature-title, .step-title, .review-title, .post-lead-title, .post-row-title, .post-feature-title, .post-card-title, .article-title, .footer-title, .modal-title, .sub-title, .block-title, .summary-title, .mega-title, .dest-name { font-family: var(--f-heading) !important; font-weight: 500 !important; letter-spacing: -.005em; }
+.hero-title, .page-title, .cover-name, .dest-name, .hero-tour-title { text-transform: none; letter-spacing: -.01em; line-height: 1; }
+.h-display, .h-display.is-ink { text-transform: none; }
+.brand-text { font-family: "Bricolage Grotesque", var(--f-body), sans-serif; }
+.hero .hero-title { font-size: clamp(2.8rem, min(6.4vw, 11.5vh), 7.4rem); line-height: 1.04; max-width: 12em; }
+.page-title { line-height: 1.08; }

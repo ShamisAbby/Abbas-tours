@@ -31,6 +31,10 @@ $noindex = seo()->get('noindex') || ! app()->isProduction();
 <link rel="icon" href="{{ Settings::get('favicon') ? media_url(Settings::get('favicon')) : vasset('img/favicon.svg') }}">
 <link rel="preload" href="{!! url('assets/fonts/bebas-neue-latin.woff2') !!}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{!! url('assets/fonts/urbanist-latin.woff2') !!}" as="font" type="font/woff2" crossorigin>
+@if (is_file(public_path('assets/fonts/sherborne-medium-display.woff2')))
+<link rel="preload" href="{!! url('assets/fonts/sherborne-medium-display.woff2') !!}" as="font" type="font/woff2" crossorigin>
+<style>@font-face { font-family: "Sherborne Medium Display"; src: url("{!! url('assets/fonts/sherborne-medium-display.woff2') !!}") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }</style>
+@endif
 <link rel="stylesheet" href="{!! vasset('css/cselect.css') !!}">
 <link rel="stylesheet" href="{!! vasset('css/site.css') !!}">
 {!! seo()->jsonLd() !!}
