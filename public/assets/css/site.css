@@ -1161,3 +1161,4 @@ h1, h2, h3, h4 { font-family: var(--f-display); letter-spacing: -.015em; }
 .eyebrow { font-family: var(--f-script); font-weight: 400; font-size: 1.55rem; letter-spacing: 0; line-height: 1.1; }
 .hero .eyebrow { font-size: clamp(1.5rem, 1rem + 1.2vw, 2rem); }
 .eyebrow .icon { width: 1.05rem; height: 1.05rem; }
+.credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; transition: color .25s var(--ease); } .credit a:hover { color: #fff; }

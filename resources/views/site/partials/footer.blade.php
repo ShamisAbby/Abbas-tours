@@ -50,7 +50,7 @@ $socials = array_filter([
     <div class="container footer-bottom-inner">
       <p>© {!! date('Y') !!} {{ $company }}. Alle Rechte vorbehalten.</p>
       <ul class="footer-legal">@foreach ($legal as $item)<li><a href="{{ link_url($item['url']) }}">{{ $item['label'] }}</a></li>@endforeach</ul>
-      <p class="credit">Website entwickelt von Shamis Aziz</p>
+      <p class="credit">Website entwickelt von <a href="https://shamisaziz.com" target="_blank" rel="nofollow noopener">Shamis Aziz</a></p>
     </div>
   </div>
 </footer>
