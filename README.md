@@ -14,7 +14,7 @@ German-language tourism website for **private excursions on Zanzibar, Tanzania s
 | Views | Blade templates; public site German (`lang="de"`), admin English |
 | Frontend | Hand-written CSS, Alpine.js 3 – no build step, no Node.js needed |
 | Vendor JS (self-hosted) | Alpine.js, Quill 2 (editor), Chart.js 4, jsVectorMap – no CDNs |
-| Fonts | Bebas Neue + Bricolage Grotesque + Urbanist, self-hosted (no Google Fonts requests) |
+| Fonts | Bebas Neue + Bricolage Grotesque + Urbanist + Satisfy (accent), self-hosted (no Google Fonts requests) |
 | Email | Laravel Mail (Symfony Mailer); SMTP configured in the dashboard, password encrypted with `APP_KEY` |
 | PDF | Built-in PDF writer for booking confirmations (umlauts, €) – no extra packages |
 

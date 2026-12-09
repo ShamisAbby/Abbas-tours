@@ -1,3 +1,4 @@
+@font-face { font-family: "Satisfy"; src: url("../fonts/satisfy-latin.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 /* ==========================================================================
    Public website — brand: #ba6827 / #fff0e6 / #ffffff / #252525
    Fonts are self-hosted (no Google Fonts requests → GDPR-friendly)
@@ -1154,3 +1155,9 @@ h1, h2, h3, h4 { font-family: var(--f-display); letter-spacing: -.015em; }
 }
 @media (prefers-reduced-motion: reduce) { .cover-card, .cover-card img { transition: none !important; } }
 .cover-mini { display: none; }
+
+/* ---- Satisfy (self-hosted script accent) ---- */
+:root { --f-script: "Satisfy", "Segoe Script", cursive; }
+.eyebrow { font-family: var(--f-script); font-weight: 400; font-size: 1.55rem; letter-spacing: 0; line-height: 1.1; }
+.hero .eyebrow { font-size: clamp(1.5rem, 1rem + 1.2vw, 2rem); }
+.eyebrow .icon { width: 1.05rem; height: 1.05rem; }
