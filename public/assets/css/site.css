@@ -1248,18 +1248,7 @@ h1, h2, h3, h4, h5, h6, .hero-title, .page-title, .h-display, .tour-title, .dest
 .is-center .img-frame, .section-dark .img-frame, .dest-section .img-frame { background-color: #2a1f17; background-image: linear-gradient(100deg, #2a1f17 30%, #3a2c21 50%, #2a1f17 70%); }
 @media (prefers-reduced-motion: reduce) { .img-frame { animation: none; } .img-ready { animation: none; } }
 
-/* Destinations: dark section instead of white */
-.dest-section { position: relative; background: radial-gradient(900px 420px at 50% 0%, rgba(186, 104, 39, .22), transparent 70%), radial-gradient(700px 360px at 85% 100%, rgba(186, 104, 39, .14), transparent 70%), #252525; color: #fff; }
-.dest-section .eyebrow { color: #ffb987; }
-.dest-section .h-display, .dest-section .h-display.is-ink { color: #fff; }
-.dest-section .section-lead { color: rgba(255, 255, 255, .72); }
-.dest-section .cover-dots button { background: rgba(255, 255, 255, .28); }
-.dest-section .cover-dots button:hover { background: rgba(255, 184, 135, .75); }
-.dest-section .cover-dots button.is-on { background: var(--brand); }
-.dest-section .circle-btn:not(.is-brand) { color: #fff; border-color: rgba(255, 255, 255, .55); background: transparent; }
-.dest-section .circle-btn:not(.is-brand):hover { background: #fff; color: #252525; }
-.dest-section .cover-counter { color: rgba(255, 255, 255, .55); }
-.dest-section .cover-counter b { color: #fff; }
-.dest-section .cover-card { box-shadow: 0 30px 60px -28px rgba(0, 0, 0, .75); }
-.dest-section .btn-outline { color: #fff; border-color: rgba(255, 255, 255, .6); background: transparent; }
-.dest-section .btn-outline:hover { background: #fff; color: #252525; border-color: #fff; }
+/* Destinations: secondary brand colour background */
+.dest-section { background: #fff0e6; }
+.dest-section .cover-card { box-shadow: 0 34px 50px -34px rgba(60, 28, 0, .5); }
+.dest-section .img-frame { background-color: #f1dccb; background-image: linear-gradient(100deg, #f1dccb 30%, #f8e8db 50%, #f1dccb 70%); }
