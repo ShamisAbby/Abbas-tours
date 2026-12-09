@@ -33,10 +33,10 @@
         if (r.bottom < -80 || r.top > innerHeight + 80) return;
         const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
         const dx = x - cx, dy = y - cy;
-        const near = Math.abs(dx) < r.width / 2 + 60 && Math.abs(dy) < r.height / 2 + 60;
+        const near = Math.abs(dx) < r.width / 2 + 18 && Math.abs(dy) < r.height / 2 + 18;
         if (near) {
-          el.style.setProperty('--mx', clamp(dx * 0.22, -10, 10).toFixed(1) + 'px');
-          el.style.setProperty('--my', clamp(dy * 0.28, -10, 10).toFixed(1) + 'px');
+          el.style.setProperty('--mx', clamp(dx * 0.08, -3, 3).toFixed(1) + 'px');
+          el.style.setProperty('--my', clamp(dy * 0.1, -2, 2).toFixed(1) + 'px');
           el.classList.add('is-magnet-active');
           active.add(el);
         } else if (active.has(el)) {

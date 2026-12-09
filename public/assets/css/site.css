@@ -1110,3 +1110,12 @@ h1, h2, h3, h4 { font-family: var(--f-display); letter-spacing: -.015em; }
 /* text colour, padding fade along with it */
 .site-header .nav-links > li > a, .site-header .nav-drop, .site-header .brand, .site-header .nav-icon, .site-header .nav-burger { transition: color .35s var(--ease), background .35s var(--ease), border-color .35s var(--ease), opacity .2s; }
 .site-header .nav-card { transition: padding .4s var(--ease); }
+
+/* ---- Calmer button hover: subtle colour change, tiny lean, no bounce or glow ---- */
+.btn, .circle-btn, .nav-icon, .hero-badge, .to-top, .nav-burger, .cover-arrow { transition: transform .3s var(--ease), background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease); }
+.btn:active, .circle-btn:active, .nav-icon:active, .to-top:active, .nav-burger:active { --press: .97; }
+.btn-primary:hover { box-shadow: 0 4px 10px -6px rgba(186, 104, 39, .7); }
+.link-arrow .icon, .btn .icon-arrow { transition: transform .25s var(--ease); }
+.btn:hover .icon-arrow, .link-arrow:hover .icon { transform: translateX(2px); }
+.hero-badge:hover > .icon { transform: translate(1px, -1px); }
+.is-magnet-active { transition-duration: .2s, .25s, .25s, .25s, .25s; }
