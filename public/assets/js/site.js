@@ -106,24 +106,32 @@
       updateProgress() { const max = this.maxIndex(); this.progress = max === 0 ? 100 : Math.round(((this.index + 1) / (max + 1)) * 100); },
     }));
 
-    /* Destinations coverflow (centre card large, neighbours scaled back). */
+    /* Destinations coverflow: 3D carousel with wrap-around, dots, drag/swipe, keyboard, autoplay that pauses on hover/focus. */
     Alpine.data('coverflow', (count) => ({
-      active: Math.floor(count / 2), count, sx: 0, timer: null,
+      active: Math.floor(count / 2), count, hover: false, drag: null, moved: false, timer: null, resume: 0,
       init() {
-        if (!reduceMotion) this.timer = setInterval(() => { if (!document.hidden && !this.$el.matches(':hover')) this.next(); }, 5000);
+        if (!reduceMotion) this.timer = setInterval(() => { if (!document.hidden && !this.hover && Date.now() > this.resume) this.next(); }, 5500);
+        addEventListener('resize', () => { this.active = this.active; }, { passive: true });
       },
+      delta(i) { let d = i - this.active; const h = this.count / 2; if (d > h) d -= this.count; if (d < -h) d += this.count; return d; },
       style(i) {
-        let d = i - this.active;
-        const narrow = window.innerWidth < 768;
-        const spread = narrow ? 62 : 74;
-        const scale = Math.max(0.6, 1 - Math.abs(d) * (narrow ? 0.16 : 0.12));
-        const visible = Math.abs(d) <= (narrow ? 1 : 2);
-        return `transform: translateX(calc(-50% + ${d * spread}%)) scale(${scale}); z-index: ${10 - Math.abs(d)}; opacity: ${visible ? 1 : 0}; pointer-events: ${visible ? 'auto' : 'none'}; filter: brightness(${d === 0 ? 1 : 0.78});`;
+        const d = this.delta(i), a = Math.abs(d), w = window.innerWidth;
+        const narrow = w < 768, vis = narrow ? 1 : 2;
+        const x = d * (narrow ? 58 : 60);
+        const rot = reduceMotion ? 0 : -d * (narrow ? 10 : 14);
+        const z = -a * 90;
+        const sc = 1 - a * (narrow ? 0.1 : 0.08);
+        return `transform: translateX(calc(-50% + ${x}%)) translateZ(${z}px) rotateY(${rot}deg) scale(${sc}); z-index: ${20 - a}; opacity: ${a <= vis ? 1 : 0}; pointer-events: ${a <= vis ? 'auto' : 'none'}; filter: brightness(${a === 0 ? 1 : 0.72}) saturate(${a === 0 ? 1 : 0.85});`;
       },
-      next() { this.active = (this.active + 1) % this.count; },
-      prev() { this.active = (this.active - 1 + this.count) % this.count; },
-      touchStart(e) { this.sx = e.changedTouches[0].clientX; },
-      touchEnd(e) { const dx = e.changedTouches[0].clientX - this.sx; if (Math.abs(dx) > 40) (dx < 0 ? this.next() : this.prev()); },
+      go(i, user) { this.active = ((i % this.count) + this.count) % this.count; if (user) this.resume = Date.now() + 9000; },
+      next(user) { this.go(this.active + 1, user); },
+      prev(user) { this.go(this.active - 1, user); },
+      down(e) { if (e.pointerType === 'mouse' && e.button !== 0) return; if (e.target.closest('button')) return; this.drag = { x: e.clientX, y: e.clientY }; this.moved = false; },
+      up(e) {
+        if (!this.drag) return;
+        const dx = e.clientX - this.drag.x, dy = e.clientY - this.drag.y; this.drag = null;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) { this.moved = true; dx < 0 ? this.next(true) : this.prev(true); setTimeout(() => { this.moved = false; }, 60); }
+      },
     }));
 
     Alpine.data('lightbox', (items) => ({
