@@ -26,21 +26,31 @@ $renderLink = function (array $item): string {
       <ul class="nav-links" data-indicator>
         @foreach ($menu as $item)
           @if ($item['link_type'] === 'tours_dropdown' && $tree)
-          <li class="has-mega" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false">
+          <li class="has-mega" x-data="{ open: false }" x-effect="open && $nextTick(() => fitMega($refs.mega))" @mouseenter="open = true" @mouseleave="open = false">
             <button type="button" class="nav-drop" :aria-expanded="open" @click="open = !open" @focus="open = true">{{ $item['label'] }} {!! icon('chevron-down', 'icon icon-xs') !!}</button>
-            <div class="mega" x-show="open" x-transition.origin.top x-cloak @click.outside="open = false">
-              <div class="mega-grid">
-                @foreach ($tree as $cat)
-                <div class="mega-col">
-                  <a class="mega-title" href="{!! url($cat['slug'] === 'spirituelle-reisen' ? 'spirituelle-reisen' : 'kategorie/' . $cat['slug']) !!}">{{ $cat['name'] }}</a>
-                  <ul>
-                    @foreach (array_slice($cat['tours'], 0, 6) as $t)<li><a href="{!! url('touren/' . $t['slug']) !!}">{{ $t['title'] }}</a></li>@endforeach
-                    @if (count($cat['tours']) > 6)<li><a class="more" href="{!! url('kategorie/' . $cat['slug']) !!}">Alle {!! count($cat['tours']) !!} anzeigen →</a></li>@endif
-                  </ul>
+            <div class="mega" x-ref="mega" x-show="open" x-transition:enter="mega-in" x-transition:enter-start="mega-from" x-transition:enter-end="mega-to" x-transition:leave="mega-out" x-transition:leave-start="mega-to" x-transition:leave-end="mega-from" x-cloak @click.outside="open = false">
+              <a class="mega-feature" href="{!! url('ausfluege') !!}">
+                {!! picture('assets/img/scenes/beach.jpg', '', 'medium', 'loading="lazy" aria-hidden="true"') !!}
+                <span class="mega-feature-body">
+                  <span class="mega-feature-kicker">Private Touren</span>
+                  <span class="mega-feature-title">Ausflüge &amp; Safaris</span>
+                  <span class="mega-feature-go">Alle ansehen {!! icon('arrow-up-right', 'icon icon-xs') !!}</span>
+                </span>
+              </a>
+              <div class="mega-main">
+                <div class="mega-grid">
+                  @foreach ($tree as $cat)
+                  <div class="mega-col">
+                    <a class="mega-title" href="{!! url($cat['slug'] === 'spirituelle-reisen' ? 'spirituelle-reisen' : 'kategorie/' . $cat['slug']) !!}"><span>{{ $cat['name'] }}</span><em>{!! count($cat['tours']) !!}</em></a>
+                    <ul>
+                      @foreach (array_slice($cat['tours'], 0, 6) as $t)<li><a href="{!! url('touren/' . $t['slug']) !!}"><span>{{ $t['title'] }}</span>{!! icon('arrow-up-right', 'icon icon-xs') !!}</a></li>@endforeach
+                      @if (count($cat['tours']) > 6)<li><a class="more" href="{!! url('kategorie/' . $cat['slug']) !!}"><span>Alle {!! count($cat['tours']) !!} anzeigen</span>{!! icon('arrow-up-right', 'icon icon-xs') !!}</a></li>@endif
+                    </ul>
+                  </div>
+                  @endforeach
                 </div>
-                @endforeach
+                <div class="mega-foot"><a href="{!! url('ausfluege') !!}">Alle Ausflüge</a><a href="{!! url('safaris') !!}">Alle Safaris</a><a href="{!! url('spirituelle-reisen') !!}">Spirituelle Reisen</a></div>
               </div>
-              <div class="mega-foot"><a href="{!! url('ausfluege') !!}">Alle Ausflüge</a><a href="{!! url('safaris') !!}">Alle Safaris</a><a href="{!! url('spirituelle-reisen') !!}">Spirituelle Reisen</a></div>
             </div>
           </li>
           @elseif ($item['children'])

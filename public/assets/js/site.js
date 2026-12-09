@@ -7,7 +7,14 @@
   const appUrl = (path) => (window.APP_BASE || '') + path;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  document.addEventListener('alpine:init', () => {
+  /* Keep the mega menu inside the viewport: shift it left if it would overflow, and keep the pointer arrow on its trigger. */
+window.fitMega = function (el) {
+  if (!el) return;
+  el.style.setProperty('--mega-shift', '0px'); el.style.setProperty('--mega-arrow', '66px');
+  const r = el.getBoundingClientRect(), over = r.right - (innerWidth - 16);
+  if (over > 0) { const sh = Math.min(over, Math.max(0, r.left - 16)); el.style.setProperty('--mega-shift', -sh + 'px'); el.style.setProperty('--mega-arrow', (66 + sh) + 'px'); }
+};
+document.addEventListener('alpine:init', () => {
     /* Root component on <body>: header state, mobile nav, quote popup. */
     Alpine.data('site', () => ({
       scrolled: false,
