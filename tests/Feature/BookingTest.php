@@ -2,9 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Mail\BrandedMail;
 use App\Models\Booking;
 use App\Models\EmailLog;
+use App\Models\Inquiry;
 use App\Services\Bookings;
+use App\Services\Settings;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
@@ -88,7 +91,7 @@ class BookingTest extends TestCase
         Storage::disk('local')->assertExists($b->pdf_path);
         $this->assertStringStartsWith('%PDF-', Storage::disk('local')->get($b->pdf_path));
         $this->assertSame('sent', EmailLog::query()->where('type', 'booking_confirmed')->value('status'));
-        Mail::assertSent(\App\Mail\BrandedMail::class, fn ($m) => $m->template === 'booking_confirmed' && count($m->files) === 1);
+        Mail::assertSent(BrandedMail::class, fn ($m) => $m->template === 'booking_confirmed' && count($m->files) === 1);
         $this->assertSame(2, $b->history()->count());
     }
 
@@ -102,7 +105,7 @@ class BookingTest extends TestCase
 
     public function test_failed_email_is_logged_with_reason(): void
     {
-        \App\Services\Settings::setMany(['smtp_host' => '127.0.0.1', 'smtp_port' => '1', 'smtp_password' => 'geheim-123']);
+        Settings::setMany(['smtp_host' => '127.0.0.1', 'smtp_port' => '1', 'smtp_password' => 'geheim-123']);
         $tour = $this->tour();
         Bookings::create($tour, $this->bookingData($tour, ['submission_key' => bin2hex(random_bytes(16))]));
         $log = EmailLog::query()->where('type', 'booking_received')->firstOrFail();
@@ -116,6 +119,6 @@ class BookingTest extends TestCase
         $this->postJson('/angebot', ['name' => 'Tom', 'email' => 'tom@example.de', 'tour_interest' => 'Stone Town', 'people' => 2, 'consent' => '1'] + $this->guard())
             ->assertOk()->assertJson(['ok' => true]);
         $this->postJson('/angebot', ['name' => '', 'consent' => '1'] + $this->guard())->assertStatus(422)->assertJsonValidationErrors(['name', 'email']);
-        $this->assertSame('quote', \App\Models\Inquiry::query()->first()->type);
+        $this->assertSame('quote', Inquiry::query()->first()->type);
     }
 }

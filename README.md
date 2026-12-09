@@ -1,9 +1,9 @@
-# Zanzibar & Tanzania Tours – Laravel website & admin dashboard
+# Abbas Private Guide Zanzibar – Laravel website & admin dashboard
 
 German-language tourism website for **private excursions on Zanzibar, Tanzania safaris and spiritual / cultural tours**, with an English-language admin dashboard that runs the whole business: bookings, inquiries, tours & group-size pricing, blog, content, media, cookie-free analytics and email.
 
 > **Status:** feature-complete and tested on Laravel 12 (41 automated tests on SQLite *and* MariaDB 10.11, browser end-to-end tests, simulated Hostinger deployments).
-> **Not deployed yet.** Before going live see [`docs/SETUP_CHECKLIST.md`](docs/SETUP_CHECKLIST.md) – company details, legal texts, photos and the prices from `Safaris.pdf` still have to be added. "Zanzibar & Tanzania Tours" is an editable placeholder name.
+> **Not deployed yet.** Before going live see [`docs/SETUP_CHECKLIST.md`](docs/SETUP_CHECKLIST.md) – company details, legal texts, photos and the prices from `Safaris.pdf` still have to be added. The site name "Abbas Private Guide Zanzibar" can be changed in Admin → Settings → Company.
 
 ## Technology
 

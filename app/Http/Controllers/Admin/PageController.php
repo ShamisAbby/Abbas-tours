@@ -47,6 +47,7 @@ class PageController extends AdminController
             $this->slugChanged('', $old, $page->slug);
         }
         Cache::forget('sitemap.xml');
+        Cache::forget('llms.txt');
         Activity::log('page.'.($isNew ? 'created' : 'updated'), ($isNew ? 'Created' : 'Updated').' page "'.$page->title.'" ('.$page->status.')', 'page', $page->id);
 
         return $this->ok('admin.pages.edit', 'Page saved.', $page);
@@ -69,6 +70,7 @@ class PageController extends AdminController
         }
         $page->delete();
         Cache::forget('sitemap.xml');
+        Cache::forget('llms.txt');
         Activity::log('page.deleted', 'Deleted page "'.$page->title.'"', 'page', $page->id);
 
         return $this->ok('admin.pages.index', 'Page deleted.');

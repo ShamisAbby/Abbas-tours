@@ -178,7 +178,8 @@ final class Seo
     public function jsonLd(): HtmlString
     {
         $out = '';
-        foreach (array_merge([$this->organization()], $this->schemas) as $schema) {
+        $website = ['@context' => 'https://schema.org', '@type' => 'WebSite', 'name' => Settings::companyName(), 'url' => url('/').'/', 'inLanguage' => 'de-DE'];
+        foreach (array_merge([$this->organization(), $website], $this->schemas) as $schema) {
             $out .= '<script type="application/ld+json">'.json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG)."</script>\n";
         }
 

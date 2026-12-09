@@ -3,9 +3,10 @@
 /* Admin dashboard (English). Every area is protected by a permission (Admin::PERMISSIONS). */
 
 use App\Http\Controllers\Admin as A;
+use App\Http\Middleware\AdminLocale;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('admin')->name('admin.')->middleware(App\Http\Middleware\AdminLocale::class)->group(function () {
+Route::prefix('admin')->name('admin.')->middleware(AdminLocale::class)->group(function () {
     // Authentication
     Route::middleware('guest:admin')->group(function () {
         Route::get('/login', [A\AuthController::class, 'loginForm'])->name('login');

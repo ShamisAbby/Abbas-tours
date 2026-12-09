@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Zanzibar & Tanzania Tours'),
+    'name' => env('APP_NAME', 'Abbas Private Guide Zanzibar'),
 
     /*
     |--------------------------------------------------------------------------

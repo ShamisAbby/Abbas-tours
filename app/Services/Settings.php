@@ -15,7 +15,7 @@ final class Settings
     public const ENCRYPTED = ['smtp_password'];
 
     public const DEFAULTS = [
-        'company_name' => '',
+        'company_name' => 'Abbas Private Guide Zanzibar',
         'company_tagline' => 'Private Ausflüge auf Sansibar & Safaris in Tansania',
         'company_description' => '',
         'company_address' => '',

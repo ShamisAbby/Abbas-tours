@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\BlogPost;
 use App\Models\Redirect;
 use App\Models\Review;
+use App\Models\Tour;
 use App\Services\Settings;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -26,7 +27,7 @@ class PublicSiteTest extends TestCase
     public function test_seeded_tours_stay_hidden_until_verified(): void
     {
         $this->seed(DatabaseSeeder::class);
-        $draft = \App\Models\Tour::query()->first();
+        $draft = Tour::query()->first();
         $this->assertNull($draft->verified_at);
         $this->get('/touren/'.$draft->slug)->assertNotFound();
         $this->get('/sitemap.xml')->assertOk()->assertDontSee('/touren/'.$draft->slug);

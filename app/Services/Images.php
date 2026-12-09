@@ -35,7 +35,7 @@ final class Images
     {
         $src = @imagecreatefromstring($bytes);
         $info = @getimagesizefromstring($bytes);
-        if (!$src || !$info) {
+        if (! $src || ! $info) {
             return ['ok' => false, 'error' => 'The image could not be processed.'];
         }
         $ext = self::ALLOWED[$info[2]] ?? 'jpg';
@@ -47,10 +47,10 @@ final class Images
         }
         $subdir = date('Y/m');
         $dir = public_path('uploads/'.$subdir);
-        if (!is_dir($dir) && !@mkdir($dir, 0775, true)) {
+        if (! is_dir($dir) && ! @mkdir($dir, 0775, true)) {
             return ['ok' => false, 'error' => 'Upload folder is not writable.'];
         }
-        $base = substr(slugify(pathinfo($originalName, PATHINFO_FILENAME)), 0, 60) . '-' . bin2hex(random_bytes(3));
+        $base = substr(slugify(pathinfo($originalName, PATHINFO_FILENAME)), 0, 60).'-'.bin2hex(random_bytes(3));
         $main = self::resize($src, (int) config('site.uploads.max_width', 2400));
         self::write($main, "$dir/$base.$ext", $ext);
         $webp = function_exists('imagewebp');
@@ -101,6 +101,7 @@ final class Images
         imagealphablending($dst, false);
         imagesavealpha($dst, true);
         imagecopyresampled($dst, $src, 0, 0, 0, 0, $nw, $nh, $w, $h);
+
         return $dst;
     }
 
@@ -125,15 +126,17 @@ final class Images
                 }
             }
         }
+
         return false;
     }
 
     private static function orient(\GdImage $img, string $bytes): \GdImage
     {
-        if (!function_exists('exif_read_data')) {
+        if (! function_exists('exif_read_data')) {
             return $img;
         }
-        $exif = @exif_read_data('data://image/jpeg;base64,' . base64_encode($bytes));
+        $exif = @exif_read_data('data://image/jpeg;base64,'.base64_encode($bytes));
+
         return match ((int) ($exif['Orientation'] ?? 1)) {
             3 => imagerotate($img, 180, 0),
             6 => imagerotate($img, -90, 0),
@@ -148,7 +151,7 @@ final class Images
             UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE => 'The file exceeds the server upload limit.',
             UPLOAD_ERR_PARTIAL => 'The upload was interrupted. Please try again.',
             UPLOAD_ERR_NO_FILE => 'No file was selected.',
-            default => 'Upload failed (code ' . $code . ').',
+            default => 'Upload failed (code '.$code.').',
         };
     }
 }

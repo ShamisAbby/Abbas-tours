@@ -52,3 +52,4 @@ Route::get('/api/csrf', [SystemController::class, 'csrf'])->name('csrf');
 Route::post('/a', [SystemController::class, 'beacon'])->name('beacon')->middleware('throttle:beacon');
 Route::get('/sitemap.xml', [SystemController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SystemController::class, 'robots'])->name('robots');
+Route::get('/llms.txt', [SystemController::class, 'llms'])->name('llms');

@@ -71,6 +71,57 @@ class SystemController extends Controller
         return response($xml, 200, ['Content-Type' => 'application/xml; charset=utf-8']);
     }
 
+    public const AI_CRAWLERS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot'];
+
+    /**
+     * /llms.txt – a plain Markdown overview for AI assistants (llmstxt.org convention).
+     * Built only from real data: settings, published pages and verified tours.
+     */
+    public function llms(): Response
+    {
+        $txt = Cache::remember('llms.txt', 3600, function () {
+            $name = Settings::companyName();
+            $out = ['# '.$name, '', '> '.(Settings::get('company_description') ?: Settings::get('company_tagline')), ''];
+            $out[] = 'Website language: German (de-DE). Private excursions on Zanzibar, safaris in mainland Tanzania and cultural / spiritual tours. Bookings are requests that the team confirms personally; prices depend on group size and are shown on each tour page or given on request.';
+            $out[] = '';
+            $contact = array_filter(['E-Mail' => Settings::get('company_email'), 'Telefon' => Settings::get('company_phone'), 'WhatsApp' => Settings::get('whatsapp_number'), 'Adresse' => str_replace("\n", ', ', (string) Settings::get('company_address'))]);
+            if ($contact) {
+                $out[] = '## Kontakt';
+                foreach ($contact as $k => $v) {
+                    $out[] = '- '.$k.': '.$v;
+                }
+                $out[] = '';
+            }
+            $out[] = '## Hauptseiten';
+            foreach (['Ausflüge auf Sansibar' => 'ausfluege', 'Safaris in Tansania' => 'safaris', 'Spirituelle Reisen' => 'spirituelle-reisen', 'Alle Touren' => 'touren', 'Reiseziele' => 'reiseziele', 'Häufige Fragen' => 'haeufige-fragen', 'Bewertungen' => 'bewertungen', 'Blog' => 'blog', 'Kontakt' => 'kontakt'] as $label => $path) {
+                $out[] = '- ['.$label.']('.url($path).')';
+            }
+            foreach (Page::query()->where('status', 'published')->whereNotIn('slug', ['startseite'])->orderBy('title')->get(['title', 'slug', 'intro']) as $p) {
+                $out[] = '- ['.$p->title.']('.url($p->slug).')'.($p->intro ? ': '.str_limit($p->intro, 140) : '');
+            }
+            $tours = Tour::query()->public()->with('tiers')->orderBy('tour_type')->orderBy('title')->get();
+            if ($tours->isNotEmpty()) {
+                $out[] = '';
+                $out[] = '## Touren und Safaris';
+                foreach ($tours as $t) {
+                    $out[] = '- ['.$t->title.']('.route('tours.show', $t->slug).'): '.str_limit($t->summary, 160).' Dauer: '.($t->duration ?: 'auf Anfrage').'. Preis: '.$t->price_label.'.';
+                }
+            }
+            $posts = BlogPost::query()->live()->orderByDesc('published_at')->limit(10)->get(['title', 'slug']);
+            if ($posts->isNotEmpty()) {
+                $out[] = '';
+                $out[] = '## Reiseratgeber';
+                foreach ($posts as $p) {
+                    $out[] = '- ['.$p->title.']('.route('blog.show', $p->slug).')';
+                }
+            }
+
+            return implode("\n", $out)."\n";
+        });
+
+        return response($txt, 200, ['Content-Type' => 'text/plain; charset=utf-8']);
+    }
+
     public function robots(): Response
     {
         $lines = ['User-agent: *'];
@@ -79,7 +130,15 @@ class SystemController extends Controller
         } elseif (Settings::get('maintenance_mode') === '1') {
             $lines[] = 'Disallow:';
         } else {
-            array_push($lines, 'Disallow: /admin', 'Disallow: /buchen', 'Disallow: /buchung', 'Disallow: /api/');
+            $private = ['Disallow: /admin', 'Disallow: /buchen', 'Disallow: /buchung', 'Disallow: /api/'];
+            array_push($lines, ...$private);
+            // AI search and assistant crawlers are explicitly welcome, so tools like ChatGPT,
+            // Claude, Perplexity and Google's AI features can find and describe the site.
+            $lines[] = '';
+            foreach (self::AI_CRAWLERS as $bot) {
+                $lines[] = 'User-agent: '.$bot;
+            }
+            array_push($lines, 'Allow: /', ...$private);
         }
         $lines[] = '';
         $lines[] = 'Sitemap: '.route('sitemap');

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Pageview;
+use App\Services\Analytics;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -43,7 +44,7 @@ class AnalyticsTest extends TestCase
     {
         $this->beacon(['p' => '/']);
         $this->beacon(['p' => '/touren']);
-        $r = \App\Services\Analytics::report(now()->toDateString(), now()->toDateString());
+        $r = Analytics::report(now()->toDateString(), now()->toDateString());
         $this->assertSame(2, $r['views']);
         $this->assertSame(1, $r['visitors']);
     }

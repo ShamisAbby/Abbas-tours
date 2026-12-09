@@ -79,6 +79,7 @@ class SettingsController extends AdminController
         }
         Catalog::forgetCaches();
         Cache::forget('sitemap.xml');
+        Cache::forget('llms.txt');
         Activity::log('settings.updated', 'Updated '.$tab.' settings'.($changed ? ': '.implode(', ', $changed) : ''), 'settings');
 
         return redirect()->route('admin.settings', ['tab' => $tab])->with('success', 'Settings saved.');

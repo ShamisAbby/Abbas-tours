@@ -2,6 +2,8 @@
 
 namespace App\Http\Middleware;
 
+use App\Services\Seo;
+use App\Services\Settings;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -11,8 +13,8 @@ class SecurityHeaders
     public function handle(Request $request, Closure $next): Response
     {
         // Fresh per-request state (matters for long-running workers and the test suite).
-        app()->forgetInstance(\App\Services\Seo::class);
-        \App\Services\Settings::resetRequestCache();
+        app()->forgetInstance(Seo::class);
+        Settings::resetRequestCache();
 
         if (config('site.force_https') && ! $request->isSecure() && ! app()->runningUnitTests()) {
             return redirect()->to('https://'.$request->getHttpHost().$request->getRequestUri(), 301);

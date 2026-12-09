@@ -51,7 +51,7 @@ $noindex = seo()->get('noindex') || ! app()->isProduction();
 @endif
 <button class="to-top" type="button" x-show="scrolled" x-transition.opacity @click="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Nach oben">{!! icon('arrow-up') !!}</button>
 <script>window.APP_BASE = {!! json_encode(rtrim((string) parse_url((string) config('app.url'), PHP_URL_PATH), '/')) !!};</script>
-<script src="{!! vasset('js/site.js') !!}"></script>
+<script src="{!! vasset('js/site.js') !!}" defer></script>
 @yield('scripts')
 <script src="{!! vasset('vendor/alpine.min.js') !!}" defer></script>
 </body>

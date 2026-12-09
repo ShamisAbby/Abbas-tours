@@ -52,7 +52,6 @@ return new class extends Migration
             $t->timestamps();
         });
 
-
         Schema::create('media', function (Blueprint $t) {
             $t->id();
             $t->string('path', 255);

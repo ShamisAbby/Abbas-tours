@@ -1,4 +1,5 @@
 <?php
+
 // Line icons (24×24, stroke = currentColor). Hand-drawn, no external icon font.
 return [
     'dot' => '<circle cx="12" cy="12" r="3"/>',

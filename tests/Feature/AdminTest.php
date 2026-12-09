@@ -2,10 +2,16 @@
 
 namespace Tests\Feature;
 
+use App\Models\BlogPost;
+use App\Models\Destination;
+use App\Models\HomeSection;
 use App\Models\Inquiry;
+use App\Models\Page;
 use App\Models\Setting;
 use App\Models\Tour;
+use App\Services\Backup;
 use App\Services\Settings;
+use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -64,10 +70,10 @@ class AdminTest extends TestCase
 
     public function test_all_admin_pages_render(): void
     {
-        $this->seed(\Database\Seeders\DatabaseSeeder::class);
+        $this->seed(DatabaseSeeder::class);
         $this->actingAs($this->admin(), 'admin');
         $id = fn (string $model) => $model::query()->min('id');
-        foreach (['/admin', '/admin/bookings', '/admin/inquiries', '/admin/reviews', '/admin/tours', '/admin/tours/create', '/admin/tours/'.$id(Tour::class).'/edit', '/admin/categories', '/admin/destinations', '/admin/destinations/'.$id(\App\Models\Destination::class).'/edit', '/admin/faqs', '/admin/blog', '/admin/blog/create', '/admin/blog/'.$id(\App\Models\BlogPost::class).'/edit', '/admin/blog/'.$id(\App\Models\BlogPost::class).'/preview', '/admin/blog/taxonomy', '/admin/homepage', '/admin/homepage/'.$id(\App\Models\HomeSection::class), '/admin/pages', '/admin/pages/'.$id(\App\Models\Page::class).'/edit', '/admin/menus', '/admin/redirects', '/admin/media', '/admin/analytics', '/admin/analytics?range=12m', '/admin/email-logs', '/admin/settings', '/admin/settings?tab=email', '/admin/users', '/admin/activity', '/admin/system', '/admin/profile'] as $url) {
+        foreach (['/admin', '/admin/bookings', '/admin/inquiries', '/admin/reviews', '/admin/tours', '/admin/tours/create', '/admin/tours/'.$id(Tour::class).'/edit', '/admin/categories', '/admin/destinations', '/admin/destinations/'.$id(Destination::class).'/edit', '/admin/faqs', '/admin/blog', '/admin/blog/create', '/admin/blog/'.$id(BlogPost::class).'/edit', '/admin/blog/'.$id(BlogPost::class).'/preview', '/admin/blog/taxonomy', '/admin/homepage', '/admin/homepage/'.$id(HomeSection::class), '/admin/pages', '/admin/pages/'.$id(Page::class).'/edit', '/admin/menus', '/admin/redirects', '/admin/media', '/admin/analytics', '/admin/analytics?range=12m', '/admin/email-logs', '/admin/settings', '/admin/settings?tab=email', '/admin/users', '/admin/activity', '/admin/system', '/admin/profile'] as $url) {
             $this->get($url)->assertOk();
         }
     }
@@ -143,10 +149,10 @@ class AdminTest extends TestCase
         $this->post('/admin/system/cache')->assertSessionHas('success');
         $this->assertTrue($tour->fresh()->exists);
 
-        $name = \App\Services\Backup::create();
+        $name = Backup::create();
         $tour->delete();
-        \App\Services\Backup::restore(\App\Services\Backup::path($name));
+        Backup::restore(Backup::path($name));
         $this->assertTrue(Tour::query()->whereKey($tour->id)->exists());
-        @unlink(\App\Services\Backup::path($name));
+        @unlink(Backup::path($name));
     }
 }

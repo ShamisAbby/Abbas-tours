@@ -278,5 +278,6 @@ class TourController extends AdminController
     {
         Catalog::forgetCaches();
         Cache::forget('sitemap.xml');
+        Cache::forget('llms.txt');
     }
 }

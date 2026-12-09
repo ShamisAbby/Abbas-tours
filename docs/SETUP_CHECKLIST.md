@@ -6,7 +6,7 @@ Nothing below has been invented. Where information was missing, the website show
 
 | Item | Where it appears | Status |
 |---|---|---|
-| Company name | Header, footer, page titles, emails, PDF | **Required** – currently shows the placeholder "Zanzibar & Tanzania Tours" |
+| Company name | Header, footer, page titles, emails, PDF | Set to "Abbas Private Guide Zanzibar" (change in Admin → Settings → Company if needed) |
 | Logo (PNG, transparent) + light version for the dark footer | Header, footer, emails, PDF | Required – a text logo is shown until uploaded |
 | Address | Footer, contact page, emails, PDF, Impressum | Required (legally required for the Impressum) |
 | Contact email | Footer, contact page, emails, reply-to | Required |

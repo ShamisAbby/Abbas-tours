@@ -20,7 +20,7 @@ if ($s->tours->isEmpty()) {
         @foreach ($s['tours'] as $t)<div class="card-slide">@include('site.partials.tour_card', ['t' => $t])</div>@endforeach
       </div>
       <div class="slider-controls">
-        <div class="dots" role="tablist"><template x-for="i in count" :key="i"><button type="button" class="dot" :class="{ 'is-active': i - 1 === index }" @click="go(i - 1)" :aria-label="`Karte ${i}`"></button></template></div>
+        <div class="dots"><template x-for="i in count" :key="i"><button type="button" class="dot" :class="{ 'is-active': i - 1 === index }" @click="go(i - 1)" :aria-label="`Karte ${i}`"></button></template></div>
         <div class="arrows">
           <button type="button" class="circle-btn" @click="prev()" aria-label="Zurück">{!! icon('chevron-left') !!}</button>
           <button type="button" class="circle-btn is-brand" @click="next()" aria-label="Weiter">{!! icon('chevron-right') !!}</button>

@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -20,7 +21,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $seed = fn (string $table) => DB::table($table)->count() === 0;
-            $insert = fn (string $table, array $row) => DB::table($table)->insertGetId($row + ['created_at' => now(), 'updated_at' => now()]);
+        $insert = fn (string $table, array $row) => DB::table($table)->insertGetId($row + ['created_at' => now(), 'updated_at' => now()]);
 
         // ---------------- Categories ----------------
         if ($seed('categories')) {
@@ -38,7 +39,7 @@ class DatabaseSeeder extends Seeder
                 ['Spirituelle Reisen', 'both', 'Entdecken Sie das religiöse und spirituelle Erbe Sansibars und Tansanias: historische Moscheen, Kirchen, Tempel und Pilgerorte – respektvoll begleitet von ortskundigen Guides und mit Rücksicht auf aktive Gotteshäuser.'],
             ];
             foreach ($cats as $i => [$name, $region, $desc]) {
-                $insert('categories', ['name' => $name, 'slug' => slugify($name), 'region' => $region, 'description' => $desc, 'sort_order' => $i, 'is_visible' => 1, 'image' => 'assets/img/scenes/' . ['beach', 'beach', 'spice', 'stone-town', 'ngorongoro', 'dhow', 'savanna', 'savanna', 'ngorongoro', 'kilimanjaro', 'spiritual'][$i] . '.jpg']);
+                $insert('categories', ['name' => $name, 'slug' => slugify($name), 'region' => $region, 'description' => $desc, 'sort_order' => $i, 'is_visible' => 1, 'image' => 'assets/img/scenes/'.['beach', 'beach', 'spice', 'stone-town', 'ngorongoro', 'dhow', 'savanna', 'savanna', 'ngorongoro', 'kilimanjaro', 'spiritual'][$i].'.jpg']);
             }
             $this->command?->info('Categories seeded.');
         }
@@ -61,7 +62,7 @@ class DatabaseSeeder extends Seeder
                 ['Kilwa', 'tanzania', 'spiritual', 'Ruinen von Kilwa Kisiwani – UNESCO-Welterbe der Swahili-Küste.', '<p>Die Ruinen von Kilwa Kisiwani und Songo Mnara gehören zum UNESCO-Welterbe. Zu den bekanntesten Bauwerken zählt die Große Moschee von Kilwa.</p>'],
             ];
             foreach ($dest as $i => [$name, $region, $img, $summary, $desc]) {
-                $insert('destinations', ['name' => $name, 'slug' => slugify($name), 'region' => $region, 'summary' => $summary, 'description' => $desc, 'image' => 'assets/img/scenes/' . $img . '.jpg', 'is_published' => 1, 'sort_order' => $i]);
+                $insert('destinations', ['name' => $name, 'slug' => slugify($name), 'region' => $region, 'summary' => $summary, 'description' => $desc, 'image' => 'assets/img/scenes/'.$img.'.jpg', 'is_published' => 1, 'sort_order' => $i]);
             }
             $this->command?->info('Destinations seeded.');
         }
@@ -91,38 +92,38 @@ class DatabaseSeeder extends Seeder
                 ['Dhau-Fahrt zum Sonnenuntergang', 'Bootsausflüge Sansibar', 'Stone Town', 'zanzibar', 'excursion', 'Ca. 2 Stunden', 'hero-zanzibar',
                     'Mit einer traditionellen Dhau in den Sonnenuntergang segeln – ein ruhiger, stimmungsvoller Abschluss des Tages.',
                     "Traditionelle Dhau\nSonnenuntergang über dem Indischen Ozean",
-                    "Bootsfahrt", "Trinkgelder"],
+                    'Bootsfahrt', 'Trinkgelder'],
                 ['Sandbank & Schnorcheln am Mnemba-Atoll', 'Strand-Erlebnisse Sansibar', 'Mnemba-Atoll', 'zanzibar', 'excursion', 'Ganztags oder halbtags', 'beach',
                     'Bootsausflug zum Riff am Mnemba-Atoll: Schnorcheln im klaren Wasser – je nach Saison mit der Chance auf Delfine.',
                     "Schnorcheln am Korallenriff\nBootsfahrt entlang der Nordostküste",
                     "Bootsfahrt\nSchnorchelausrüstung (nach Absprache)", "Meeresschutzgebühr (falls nicht anders vereinbart)\nTrinkgelder"],
                 ['Safari ab Sansibar: Mikumi-Nationalpark', 'Wildlife-Safaris Tansania', null, 'tanzania', 'safari', 'Details laut Programm', 'savanna',
                     'Safari auf dem Festland, kombinierbar mit Ihrem Sansibar-Urlaub. Programm, Dauer und Preise werden aus der aktuellen Safari-Preisliste übernommen.',
-                    "Pirschfahrten im Nationalpark\nPrivates Safarifahrzeug mit Fahrer-Guide", "Laut Preisliste", "Laut Preisliste"],
+                    "Pirschfahrten im Nationalpark\nPrivates Safarifahrzeug mit Fahrer-Guide", 'Laut Preisliste', 'Laut Preisliste'],
                 ['Serengeti & Ngorongoro Safari', 'Private Safaris Tansania', 'Serengeti', 'tanzania', 'safari', 'Mehrere Tage (laut Programm)', 'ngorongoro',
                     'Private Safari zu zwei der bekanntesten Schutzgebiete Afrikas: die Weiten der Serengeti und der Ngorongoro-Krater.',
-                    "Pirschfahrten in der Serengeti\nTag im Ngorongoro-Krater\nPrivates Safarifahrzeug mit Fahrer-Guide", "Laut Preisliste", "Laut Preisliste"],
+                    "Pirschfahrten in der Serengeti\nTag im Ngorongoro-Krater\nPrivates Safarifahrzeug mit Fahrer-Guide", 'Laut Preisliste', 'Laut Preisliste'],
                 ['Tarangire & Lake Manyara Safari', 'Wildlife-Safaris Tansania', 'Tarangire', 'tanzania', 'safari', 'Mehrere Tage (laut Programm)', 'savanna',
                     'Elefantenherden und Baobabs im Tarangire, dazu der Lake-Manyara-Nationalpark am Grabenbruch.',
-                    "Elefanten im Tarangire-Nationalpark\nLake Manyara am Grabenbruch", "Laut Preisliste", "Laut Preisliste"],
+                    "Elefanten im Tarangire-Nationalpark\nLake Manyara am Grabenbruch", 'Laut Preisliste', 'Laut Preisliste'],
                 ['Kilimandscharo-Besteigung', 'Bergtrekking', 'Kilimandscharo', 'tanzania', 'safari', 'Mehrere Tage (je nach Route)', 'kilimanjaro',
                     'Trekking zum Uhuru Peak, dem höchsten Punkt Afrikas. Route, Dauer und Leistungen werden individuell abgestimmt.',
-                    "Gipfelziel Uhuru Peak (5.895 m)\nRoute nach Wahl und Kondition", "Laut Angebot", "Laut Angebot"],
+                    "Gipfelziel Uhuru Peak (5.895 m)\nRoute nach Wahl und Kondition", 'Laut Angebot', 'Laut Angebot'],
                 ['Islamisches Erbe von Stone Town', 'Spirituelle Reisen', 'Stone Town', 'zanzibar', 'excursion', 'Ca. 3 Stunden (Halbtag)', 'spiritual',
                     'Ein respektvoller Rundgang zu historischen Moscheen und Orten islamischer Gelehrsamkeit in Stone Town – mit Einblicken in die Rolle des Islam in der Swahili-Kultur.',
                     "Historische Moscheen von außen und – wo Besucher willkommen sind – von innen\nKoranschulen (Madrasa) und Swahili-Gelehrsamkeit\nBesuch außerhalb der Gebetszeiten",
-                    "Private Führung mit ortskundigem Guide", "Spenden (freiwillig)\nTrinkgelder"],
+                    'Private Führung mit ortskundigem Guide', "Spenden (freiwillig)\nTrinkgelder"],
                 ['Stone Town der Religionen: Moscheen, Kathedrale & Tempel', 'Spirituelle Reisen', 'Stone Town', 'zanzibar', 'excursion', 'Ca. 3 Stunden (Halbtag)', 'stone-town',
                     'Stone Town ist seit Jahrhunderten ein Ort, an dem verschiedene Glaubensgemeinschaften zusammenleben. Diese Führung verbindet Moscheen, die anglikanische Christ Church Cathedral am Ort des ehemaligen Sklavenmarkts und hinduistische Tempel.',
                     "Christ Church Cathedral und Gedenkstätte am ehemaligen Sklavenmarkt\nHistorische Moscheen der Altstadt\nHinduistische Tempel der indischen Gemeinschaft",
-                    "Private Führung mit Guide", "Eintritt Kathedrale/Gedenkstätte (falls nicht anders vereinbart)\nTrinkgelder"],
+                    'Private Führung mit Guide', "Eintritt Kathedrale/Gedenkstätte (falls nicht anders vereinbart)\nTrinkgelder"],
                 ['Bagamoyo: Missionsgeschichte & Kaole-Ruinen', 'Spirituelle Reisen', 'Bagamoyo', 'tanzania', 'excursion', 'Tagesausflug ab Daressalam', 'stone-town',
                     'Tagesausflug nach Bagamoyo: das Gelände der frühen katholischen Mission mit Museum sowie die Ruinen von Kaole mit Moschee- und Grabanlagen aus der Swahili-Zeit.',
                     "Katholische Mission Bagamoyo mit Museum\nRuinen von Kaole\nHistorische Altstadt",
-                    "Private Tour mit Guide", "Eintrittsgelder (falls nicht anders vereinbart)\nTrinkgelder"],
+                    'Private Tour mit Guide', "Eintrittsgelder (falls nicht anders vereinbart)\nTrinkgelder"],
                 ['Kilwa Kisiwani: Ruinen der Swahili-Küste', 'Spirituelle Reisen', 'Kilwa', 'tanzania', 'excursion', 'Mehrtägig (laut Programm)', 'spiritual',
                     'Reise zum UNESCO-Welterbe Kilwa Kisiwani mit der Großen Moschee und weiteren Zeugnissen der mittelalterlichen Swahili-Kultur.',
-                    "Große Moschee von Kilwa\nRuinen des Husuni Kubwa\nBootsüberfahrt nach Kilwa Kisiwani", "Laut Angebot", "Laut Angebot"],
+                    "Große Moschee von Kilwa\nRuinen des Husuni Kubwa\nBootsüberfahrt nach Kilwa Kisiwani", 'Laut Angebot', 'Laut Angebot'],
             ];
             foreach ($tours as $i => [$title, $catName, $destName, $region, $type, $duration, $img, $summary, $highlights, $incl, $excl]) {
                 $isSafari = $type === 'safari';
@@ -131,7 +132,7 @@ class DatabaseSeeder extends Seeder
                     'destination_id' => $destName ? ($dst($destName) ?: null) : null,
                     'title' => $title, 'slug' => slugify($title), 'region' => $region, 'tour_type' => $type,
                     'summary' => $summary,
-                    'description' => '<p>' . e($summary) . '</p><p>Alle Details – Ablauf, Treffpunkt und Leistungen – stimmen wir vor der Buchung persönlich mit Ihnen ab.</p>',
+                    'description' => '<p>'.e($summary).'</p><p>Alle Details – Ablauf, Treffpunkt und Leistungen – stimmen wir vor der Buchung persönlich mit Ihnen ab.</p>',
                     'highlights' => $highlights, 'duration' => $duration,
                     'departure_info' => $isSafari ? 'Abfahrt und Treffpunkt laut Programm bzw. nach Absprache.' : 'Abholung im Hotel nach Absprache.',
                     'included' => $incl, 'excluded' => $excl,
@@ -141,15 +142,15 @@ class DatabaseSeeder extends Seeder
                     'min_participants' => 1, 'max_participants' => $isSafari ? 7 : 15,
                     'status' => 'draft', 'checklist' => json_encode([]),
                     'is_featured' => $i < 6 || $isSafari ? 1 : 0, 'featured_order' => $i,
-                    'image' => 'assets/img/scenes/' . $img . '.jpg',
-                    'admin_notes' => $verifyNote . ($isSafari ? "\nPRICES: enter the group-size prices from Safaris.pdf (Pricing tab)." : ''),
+                    'image' => 'assets/img/scenes/'.$img.'.jpg',
+                    'admin_notes' => $verifyNote.($isSafari ? "\nPRICES: enter the group-size prices from Safaris.pdf (Pricing tab)." : ''),
                     'sort_order' => $i,
                 ]);
                 if ($isSafari) {
                     $insert('tour_faqs', ['tour_id' => $id, 'question' => 'Wie setzt sich der Preis zusammen?', 'answer' => 'Der Preis pro Person hängt von der Gruppengröße ab. Die aktuelle Staffelung sehen Sie im Abschnitt „Preise“; der genaue Gesamtpreis wird mit unserer Bestätigung mitgeteilt.', 'sort_order' => 0]);
                 }
             }
-            $this->command?->info(count($tours) . ' draft tours seeded (hidden until verified & published).');
+            $this->command?->info(count($tours).' draft tours seeded (hidden until verified & published).');
         }
 
         // ---------------- Homepage sections ----------------
@@ -186,26 +187,26 @@ class DatabaseSeeder extends Seeder
 
         // ---------------- Pages ----------------
         if ($seed('pages')) {
-            $ph = fn (string $t) => '<span class="placeholder">[PLATZHALTER: ' . $t . ']</span>';
+            $ph = fn (string $t) => '<span class="placeholder">[PLATZHALTER: '.$t.']</span>';
             $pages = [
                 ['Startseite', 'startseite', 'default', null, '<p>SEO-Einstellungen der Startseite. Die Inhalte bearbeiten Sie unter „Homepage“.</p>', 1],
                 ['Über uns', 'ueber-uns', 'about', 'Lernen Sie das Team hinter Ihren Reisen kennen.',
-                    '<h2>Wer wir sind</h2><p>' . $ph('Vorstellung des Unternehmens: Gründung, Team, Erfahrung, Philosophie. Bitte nur belegbare Angaben.') . '</p><h2>Was wir anbieten</h2><p>Private Ausflüge auf Sansibar, Safaris in Tansania sowie kulturelle und spirituelle Reisen – geplant nach Ihren Wünschen.</p><h2>Unsere Werte</h2><p>' . $ph('Werte, z. B. Nachhaltigkeit, faire Bezahlung lokaler Guides, Respekt vor Kultur und Natur.') . '</p>', 1],
+                    '<h2>Wer wir sind</h2><p>'.$ph('Vorstellung des Unternehmens: Gründung, Team, Erfahrung, Philosophie. Bitte nur belegbare Angaben.').'</p><h2>Was wir anbieten</h2><p>Private Ausflüge auf Sansibar, Safaris in Tansania sowie kulturelle und spirituelle Reisen – geplant nach Ihren Wünschen.</p><h2>Unsere Werte</h2><p>'.$ph('Werte, z. B. Nachhaltigkeit, faire Bezahlung lokaler Guides, Respekt vor Kultur und Natur.').'</p>', 1],
                 ['Impressum', 'impressum', 'legal', null,
-                    '<h2>Angaben gemäß § 5 DDG</h2><p>' . $ph('Firmenname und Rechtsform') . '<br>' . $ph('Straße, Hausnummer') . '<br>' . $ph('PLZ, Ort, Land') . '</p><h2>Vertreten durch</h2><p>' . $ph('Name der vertretungsberechtigten Person(en)') . '</p><h2>Kontakt</h2><p>Telefon: ' . $ph('Telefonnummer') . '<br>E-Mail: ' . $ph('E-Mail-Adresse') . '</p><h2>Registereintrag / Lizenz</h2><p>' . $ph('Handelsregister/Registernummer bzw. Tourismus-Lizenz (z. B. TALA / Zanzibar Commission for Tourism)') . '</p><h2>Umsatzsteuer-ID</h2><p>' . $ph('falls vorhanden') . '</p><h2>Verantwortlich für den Inhalt</h2><p>' . $ph('Name und Anschrift') . '</p><p><em>Hinweis: Bitte lassen Sie das Impressum rechtlich prüfen.</em></p>', 1],
+                    '<h2>Angaben gemäß § 5 DDG</h2><p>'.$ph('Firmenname und Rechtsform').'<br>'.$ph('Straße, Hausnummer').'<br>'.$ph('PLZ, Ort, Land').'</p><h2>Vertreten durch</h2><p>'.$ph('Name der vertretungsberechtigten Person(en)').'</p><h2>Kontakt</h2><p>Telefon: '.$ph('Telefonnummer').'<br>E-Mail: '.$ph('E-Mail-Adresse').'</p><h2>Registereintrag / Lizenz</h2><p>'.$ph('Handelsregister/Registernummer bzw. Tourismus-Lizenz (z. B. TALA / Zanzibar Commission for Tourism)').'</p><h2>Umsatzsteuer-ID</h2><p>'.$ph('falls vorhanden').'</p><h2>Verantwortlich für den Inhalt</h2><p>'.$ph('Name und Anschrift').'</p><p><em>Hinweis: Bitte lassen Sie das Impressum rechtlich prüfen.</em></p>', 1],
                 ['Datenschutzerklärung', 'datenschutz', 'legal', null,
-                    '<h2>1. Verantwortlicher</h2><p>' . $ph('Name, Anschrift, E-Mail des Verantwortlichen') . '</p>'
-                    . '<h2>2. Hosting</h2><p>Diese Website wird bei ' . $ph('Hosting-Anbieter, z. B. Hostinger International Ltd., Anschrift') . ' gehostet. Beim Aufruf der Website verarbeitet der Server technisch notwendige Daten (z. B. IP-Adresse in Server-Logfiles) zur Auslieferung und Absicherung der Website.</p>'
-                    . '<h2>3. Reichweitenmessung ohne Cookies</h2><p>Wir verwenden eine eigene, datenschutzfreundliche Besucherstatistik. Es werden <strong>keine Cookies</strong> gesetzt und <strong>keine IP-Adressen gespeichert</strong>. Zur Zählung eindeutiger Besuche wird ein Hashwert aus IP-Adresse, Browserkennung und einem täglich wechselnden Zufallswert gebildet; der Zufallswert wird täglich verworfen, sodass Besucher nicht über Tage hinweg wiedererkannt werden können. Gespeichert werden aggregierbare Angaben wie aufgerufene Seite, Herkunftsseite, Gerätetyp, Browsersprache und ein aus der Zeitzone abgeleitetes, ungefähres Land. Browser mit aktivierter „Do Not Track“- bzw. „Global Privacy Control“-Einstellung werden nicht erfasst.</p>'
-                    . '<h2>4. Technisch notwendiges Cookie</h2><p>Nur wenn Sie ein Formular nutzen (z. B. Buchungsanfrage, Kontakt, Angebot), wird ein Sitzungs-Cookie gesetzt, das dem Schutz vor Missbrauch (CSRF-Schutz) dient und mit dem Schließen des Browsers gelöscht wird (Art. 6 Abs. 1 lit. f DSGVO bzw. § 25 Abs. 2 TDDDG).</p>'
-                    . '<h2>5. Buchungs-, Kontakt- und Angebotsanfragen</h2><p>Die von Ihnen angegebenen Daten (Name, E-Mail, Telefon, Land, Reisedaten, Nachricht) verarbeiten wir zur Bearbeitung Ihrer Anfrage und zur Durchführung der Reise (Art. 6 Abs. 1 lit. b DSGVO). Sie erhalten automatische E-Mails zum Eingang und zum Status Ihrer Anfrage. ' . $ph('Speicherdauer / Löschfristen') . '</p>'
-                    . '<h2>6. Bewertungen</h2><p>Bewertungen werden erst nach Prüfung veröffentlicht. Veröffentlicht werden Name, Land, Bewertung und Text; die E-Mail-Adresse wird nicht veröffentlicht.</p>'
-                    . '<h2>7. WhatsApp</h2><p>Wenn Sie uns über einen WhatsApp-Link kontaktieren, gelten die Datenschutzbestimmungen von WhatsApp (Meta). Die Nutzung ist freiwillig.</p>'
-                    . '<h2>8. Google Maps</h2><p>Die Karte auf der Kontaktseite wird erst nach Ihrem Klick geladen. Dabei werden Daten an Google übertragen.</p>'
-                    . '<h2>9. Ihre Rechte</h2><p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht auf Beschwerde bei einer Aufsichtsbehörde.</p>'
-                    . '<p><em>Hinweis: Diese Vorlage ersetzt keine Rechtsberatung. Bitte lassen Sie die Datenschutzerklärung prüfen.</em></p>', 1],
+                    '<h2>1. Verantwortlicher</h2><p>'.$ph('Name, Anschrift, E-Mail des Verantwortlichen').'</p>'
+                    .'<h2>2. Hosting</h2><p>Diese Website wird bei '.$ph('Hosting-Anbieter, z. B. Hostinger International Ltd., Anschrift').' gehostet. Beim Aufruf der Website verarbeitet der Server technisch notwendige Daten (z. B. IP-Adresse in Server-Logfiles) zur Auslieferung und Absicherung der Website.</p>'
+                    .'<h2>3. Reichweitenmessung ohne Cookies</h2><p>Wir verwenden eine eigene, datenschutzfreundliche Besucherstatistik. Es werden <strong>keine Cookies</strong> gesetzt und <strong>keine IP-Adressen gespeichert</strong>. Zur Zählung eindeutiger Besuche wird ein Hashwert aus IP-Adresse, Browserkennung und einem täglich wechselnden Zufallswert gebildet; der Zufallswert wird täglich verworfen, sodass Besucher nicht über Tage hinweg wiedererkannt werden können. Gespeichert werden aggregierbare Angaben wie aufgerufene Seite, Herkunftsseite, Gerätetyp, Browsersprache und ein aus der Zeitzone abgeleitetes, ungefähres Land. Browser mit aktivierter „Do Not Track“- bzw. „Global Privacy Control“-Einstellung werden nicht erfasst.</p>'
+                    .'<h2>4. Technisch notwendiges Cookie</h2><p>Nur wenn Sie ein Formular nutzen (z. B. Buchungsanfrage, Kontakt, Angebot), wird ein Sitzungs-Cookie gesetzt, das dem Schutz vor Missbrauch (CSRF-Schutz) dient und mit dem Schließen des Browsers gelöscht wird (Art. 6 Abs. 1 lit. f DSGVO bzw. § 25 Abs. 2 TDDDG).</p>'
+                    .'<h2>5. Buchungs-, Kontakt- und Angebotsanfragen</h2><p>Die von Ihnen angegebenen Daten (Name, E-Mail, Telefon, Land, Reisedaten, Nachricht) verarbeiten wir zur Bearbeitung Ihrer Anfrage und zur Durchführung der Reise (Art. 6 Abs. 1 lit. b DSGVO). Sie erhalten automatische E-Mails zum Eingang und zum Status Ihrer Anfrage. '.$ph('Speicherdauer / Löschfristen').'</p>'
+                    .'<h2>6. Bewertungen</h2><p>Bewertungen werden erst nach Prüfung veröffentlicht. Veröffentlicht werden Name, Land, Bewertung und Text; die E-Mail-Adresse wird nicht veröffentlicht.</p>'
+                    .'<h2>7. WhatsApp</h2><p>Wenn Sie uns über einen WhatsApp-Link kontaktieren, gelten die Datenschutzbestimmungen von WhatsApp (Meta). Die Nutzung ist freiwillig.</p>'
+                    .'<h2>8. Google Maps</h2><p>Die Karte auf der Kontaktseite wird erst nach Ihrem Klick geladen. Dabei werden Daten an Google übertragen.</p>'
+                    .'<h2>9. Ihre Rechte</h2><p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht auf Beschwerde bei einer Aufsichtsbehörde.</p>'
+                    .'<p><em>Hinweis: Diese Vorlage ersetzt keine Rechtsberatung. Bitte lassen Sie die Datenschutzerklärung prüfen.</em></p>', 1],
                 ['Allgemeine Geschäftsbedingungen', 'agb', 'legal', null,
-                    '<h2>1. Geltungsbereich</h2><p>' . $ph('Vertragspartner und Geltungsbereich') . '</p><h2>2. Buchung und Vertragsschluss</h2><p>Eine über die Website gesendete Buchungsanfrage ist unverbindlich. Ein Vertrag kommt erst mit unserer schriftlichen Bestätigung per E-Mail (PDF-Buchungsbestätigung) zustande.</p><h2>3. Preise und Zahlung</h2><p>' . $ph('Zahlungsbedingungen: Anzahlung, Restzahlung, Zahlungswege, Währung') . '</p><h2>4. Stornierung durch den Gast</h2><p>' . $ph('Stornierungsfristen und -gebühren') . '</p><h2>5. Absage durch den Veranstalter</h2><p>' . $ph('z. B. bei Unwetter, Sicherheitsgründen, Mindestteilnehmerzahl') . '</p><h2>6. Haftung</h2><p>' . $ph('Haftungsregelungen') . '</p><h2>7. Versicherung</h2><p>' . $ph('Empfehlung Reise-/Krankenversicherung') . '</p><h2>8. Schlussbestimmungen</h2><p>' . $ph('Anwendbares Recht, Gerichtsstand') . '</p><p><em>Hinweis: Bitte lassen Sie die AGB rechtlich prüfen.</em></p>', 1],
+                    '<h2>1. Geltungsbereich</h2><p>'.$ph('Vertragspartner und Geltungsbereich').'</p><h2>2. Buchung und Vertragsschluss</h2><p>Eine über die Website gesendete Buchungsanfrage ist unverbindlich. Ein Vertrag kommt erst mit unserer schriftlichen Bestätigung per E-Mail (PDF-Buchungsbestätigung) zustande.</p><h2>3. Preise und Zahlung</h2><p>'.$ph('Zahlungsbedingungen: Anzahlung, Restzahlung, Zahlungswege, Währung').'</p><h2>4. Stornierung durch den Gast</h2><p>'.$ph('Stornierungsfristen und -gebühren').'</p><h2>5. Absage durch den Veranstalter</h2><p>'.$ph('z. B. bei Unwetter, Sicherheitsgründen, Mindestteilnehmerzahl').'</p><h2>6. Haftung</h2><p>'.$ph('Haftungsregelungen').'</p><h2>7. Versicherung</h2><p>'.$ph('Empfehlung Reise-/Krankenversicherung').'</p><h2>8. Schlussbestimmungen</h2><p>'.$ph('Anwendbares Recht, Gerichtsstand').'</p><p><em>Hinweis: Bitte lassen Sie die AGB rechtlich prüfen.</em></p>', 1],
             ];
             foreach ($pages as [$title, $slug, $tpl, $intro, $content, $system]) {
                 $insert('pages', ['title' => $title, 'slug' => $slug, 'template' => $tpl, 'intro' => $intro, 'content' => $content, 'status' => 'published', 'is_system' => $system]);
@@ -279,7 +280,7 @@ class DatabaseSeeder extends Seeder
                     '<p>Tansania und Sansibar sind von einer langen Geschichte religiöser Vielfalt geprägt. Islam, Christentum, Hinduismus und traditionelle Glaubensformen haben Spuren in Architektur, Kultur und Alltag hinterlassen.</p><h2>Sansibar: Islamisches Erbe der Swahili-Küste</h2><p>Der Islam prägt das Leben auf Sansibar seit vielen Jahrhunderten. In Stone Town finden sich zahlreiche historische Moscheen. Daneben erinnern die anglikanische Christ Church Cathedral und hinduistische Tempel an die verschiedenen Gemeinschaften der Stadt.</p><h2>Bagamoyo: frühe Missionsgeschichte</h2><p>In der Küstenstadt Bagamoyo entstand im 19. Jahrhundert eine der frühesten katholischen Missionsstationen Ostafrikas. In der Nähe liegen die Ruinen von Kaole mit Moscheen und Grabanlagen aus der Swahili-Zeit.</p><h2>Kilwa: Weltkulturerbe am Indischen Ozean</h2><p>Die Ruinen von Kilwa Kisiwani zählen zum UNESCO-Welterbe. Die Große Moschee gehört zu den bedeutendsten Bauwerken der mittelalterlichen Swahili-Küste.</p><h2>Respekt vor aktiven Gotteshäusern</h2><p>Viele Orte sind keine Museen, sondern lebendige Gebetsstätten. Wir besuchen sie nur dort, wo Gäste willkommen sind, außerhalb der Gebetszeiten und in angemessener Kleidung.</p>'],
             ];
             foreach ($posts as [$title, $c, $img, $when, $featured, $excerpt, $content]) {
-                $insert('blog_posts', ['category_id' => $catId($c), 'author_name' => 'Redaktion', 'title' => $title, 'slug' => slugify($title), 'excerpt' => $excerpt, 'content' => $content, 'image' => 'assets/img/scenes/' . $img . '.jpg', 'image_alt' => $title, 'status' => 'published', 'published_at' => date('Y-m-d 09:00:00', strtotime($when)), 'is_featured' => $featured ? 1 : 0]);
+                $insert('blog_posts', ['category_id' => $catId($c), 'author_name' => 'Redaktion', 'title' => $title, 'slug' => slugify($title), 'excerpt' => $excerpt, 'content' => $content, 'image' => 'assets/img/scenes/'.$img.'.jpg', 'image_alt' => $title, 'status' => 'published', 'published_at' => date('Y-m-d 09:00:00', strtotime($when)), 'is_featured' => $featured ? 1 : 0]);
             }
             foreach (['Sansibar', 'Safari', 'Reisezeit', 'Kultur'] as $t) {
                 $insert('blog_tags', ['name' => $t, 'slug' => slugify($t)]);
@@ -287,7 +288,7 @@ class DatabaseSeeder extends Seeder
             $this->command?->info('Blog seeded (4 articles – please review before launch).');
         }
 
-        \Illuminate\Support\Facades\Cache::flush();
+        Cache::flush();
         $this->command?->info('Done.');
     }
 }

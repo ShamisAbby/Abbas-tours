@@ -40,10 +40,12 @@ function media_url(?string $path, string $fallback = ''): string
 /** Variant (thumb / medium) of an uploaded image when it exists. */
 function media_variant(?string $path, string $variant = 'medium'): string
 {
-    if ($path && ! preg_match('#^(https?://|assets/)#', $path)) {
+    if ($path && ! preg_match('#^https?://#', $path)) {
         $info = pathinfo($path);
         $candidate = ($info['dirname'] !== '.' ? $info['dirname'].'/' : '').$info['filename'].'-'.$variant.'.'.($info['extension'] ?? 'jpg');
-        if (is_file(public_path('uploads/'.$candidate))) {
+        // Bundled images (assets/…) and uploads (public/uploads/…) both ship resized variants.
+        $file = str_starts_with($candidate, 'assets/') ? public_path($candidate) : public_path('uploads/'.$candidate);
+        if (is_file($file)) {
             return media_url($candidate);
         }
     }
@@ -196,11 +198,14 @@ function picture(?string $path, string $alt, string $variant = 'medium', string 
     $src = $variant === 'full' ? media_url($path) : media_variant($path, $variant);
     $loading = $eager ? 'eager" fetchpriority="high' : 'lazy';
     $img = '<img src="'.e($src).'" alt="'.e($alt).'" loading="'.$loading.'" decoding="async" '.$attrs.'>';
-    if ($path && ! preg_match('#^(https?://|assets/)#', $path)) {
-        $webp = preg_replace('/\.(jpe?g|png)(\?.*)?$/i', '.webp', parse_url($src, PHP_URL_PATH) ?? '');
-        $rel = preg_replace('#^.*/uploads/#', '', (string) $webp);
-        if ($rel && is_file(public_path('uploads/'.$rel))) {
-            return new HtmlString('<picture><source type="image/webp" srcset="'.e(asset('uploads/'.$rel)).'">'.$img.'</picture>');
+    if ($path && ! preg_match('#^https?://#', $path)) {
+        // Serve the WebP twin when it exists (smaller files, same picture).
+        $webpPath = (string) preg_replace('/\.(jpe?g|png)$/i', '.webp', (string) parse_url($src, PHP_URL_PATH));
+        $rel = ltrim((string) preg_replace('#^'.preg_quote((string) parse_url(url('/'), PHP_URL_PATH), '#').'#', '', $webpPath), '/');
+        if ($rel !== '' && str_ends_with($rel, '.webp') && is_file(public_path($rel))) {
+            $v = substr(md5((string) filemtime(public_path($rel))), 0, 8);
+
+            return new HtmlString('<picture><source type="image/webp" srcset="'.e(asset($rel).'?v='.$v).'">'.$img.'</picture>');
         }
     }
 

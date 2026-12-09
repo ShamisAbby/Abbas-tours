@@ -99,6 +99,7 @@ class BlogController extends AdminController
             $this->slugChanged('blog', $oldSlug, $post->slug);
         }
         Cache::forget('sitemap.xml');
+        Cache::forget('llms.txt');
         Activity::log('blog.'.($isNew ? 'created' : 'updated'), ($isNew ? 'Created' : 'Updated').' article "'.$post->title.'" ('.$post->status.')', 'blog_post', $post->id);
         if ($post->status !== 'draft' && ! $wasPublic) {
             Activity::log('blog.published', ($post->status === 'scheduled' ? 'Scheduled' : 'Published').' article "'.$post->title.'"', 'blog_post', $post->id);
@@ -124,6 +125,7 @@ class BlogController extends AdminController
     {
         $post->delete();
         Cache::forget('sitemap.xml');
+        Cache::forget('llms.txt');
         Activity::log('blog.deleted', 'Deleted article "'.$post->title.'"', 'blog_post', $post->id);
 
         return $this->ok('admin.blog.index', 'Article deleted.');

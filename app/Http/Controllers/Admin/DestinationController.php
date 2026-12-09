@@ -42,6 +42,7 @@ class DestinationController extends AdminController
             $this->slugChanged('reiseziele', $old, $d->slug);
         }
         Cache::forget('sitemap.xml');
+        Cache::forget('llms.txt');
         Activity::log('destination.'.($isNew ? 'created' : 'updated'), ($isNew ? 'Created' : 'Updated').' destination "'.$d->name.'"', 'destination', $d->id);
 
         return $this->ok('admin.destinations.edit', 'Destination saved.', $d);
@@ -61,6 +62,7 @@ class DestinationController extends AdminController
     {
         $destination->delete();
         Cache::forget('sitemap.xml');
+        Cache::forget('llms.txt');
         Activity::log('destination.deleted', 'Deleted destination "'.$destination->name.'"', 'destination', $destination->id);
 
         return $this->ok('admin.destinations.index', 'Destination deleted.');
