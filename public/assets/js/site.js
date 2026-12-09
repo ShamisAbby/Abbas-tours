@@ -110,7 +110,7 @@
     Alpine.data('coverflow', (count) => ({
       active: Math.floor(count / 2), count, hover: false, drag: null, moved: false, timer: null, resume: 0,
       init() {
-        if (!reduceMotion) this.timer = setInterval(() => { if (!document.hidden && !this.hover && Date.now() > this.resume) this.next(); }, 5500);
+        if (!reduceMotion) this.timer = setInterval(() => { if (!document.hidden && !this.hover && Date.now() > this.resume) this.next(); }, 3000);
         addEventListener('resize', () => { this.active = this.active; }, { passive: true });
       },
       delta(i) { let d = i - this.active; const h = this.count / 2; if (d > h) d -= this.count; if (d < -h) d += this.count; return d; },
@@ -123,7 +123,7 @@
         const sc = 1 - a * (narrow ? 0.1 : 0.08);
         return `transform: translateX(calc(-50% + ${x}%)) translateZ(${z}px) rotateY(${rot}deg) scale(${sc}); z-index: ${20 - a}; opacity: ${a <= vis ? 1 : 0}; pointer-events: ${a <= vis ? 'auto' : 'none'}; filter: brightness(${a === 0 ? 1 : 0.72}) saturate(${a === 0 ? 1 : 0.85});`;
       },
-      go(i, user) { this.active = ((i % this.count) + this.count) % this.count; if (user) this.resume = Date.now() + 9000; },
+      go(i, user) { this.active = ((i % this.count) + this.count) % this.count; if (user) this.resume = Date.now() + 6000; },
       next(user) { this.go(this.active + 1, user); },
       prev(user) { this.go(this.active - 1, user); },
       down(e) { if (e.pointerType === 'mouse' && e.button !== 0) return; if (e.target.closest('button')) return; this.drag = { x: e.clientX, y: e.clientY }; this.moved = false; },
