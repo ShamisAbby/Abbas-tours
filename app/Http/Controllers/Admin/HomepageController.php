@@ -25,7 +25,6 @@ class HomepageController extends AdminController
         'how_it_works' => ['eyebrow', 'title', 'subtitle', 'steps'],
         'reviews' => ['eyebrow', 'title'],
         'blog' => ['eyebrow', 'title', 'subtitle', 'button'],
-        'cta' => ['eyebrow', 'title', 'subtitle', 'image', 'button'],
     ];
 
     public function index(): View

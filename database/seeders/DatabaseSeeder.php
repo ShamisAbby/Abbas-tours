@@ -177,7 +177,6 @@ class DatabaseSeeder extends Seeder
                 ]]],
                 ['reviews', 'Customer reviews', 'Bewertungen', 'Das sagen unsere Gäste', null, null, null, null, []],
                 ['blog', 'Blog', 'Unser Blog', "Reisegeschichten\n& Reisetipps", 'Reiseführer, Safari-Wissen und Kultur – für eine gut vorbereitete Reise.', null, 'Alle Artikel', 'blog', []],
-                ['cta', 'Booking call-to-action', 'Bereit für Ihr Abenteuer?', 'Planen wir Ihre Reise gemeinsam', 'Schreiben Sie uns Ihre Wünsche – Sie erhalten ein persönliches, unverbindliches Angebot.', null, 'Angebot anfordern', null, []],
             ];
             foreach ($sections as $i => [$key, $label, $eyebrow, $title, $subtitle, $body, $btn, $btnUrl, $data]) {
                 $insert('home_sections', ['section_key' => $key, 'label' => $label, 'eyebrow' => $eyebrow, 'title' => $title, 'subtitle' => $subtitle, 'body' => $body, 'button_label' => $btn, 'button_url' => $btnUrl, 'data' => json_encode($data, JSON_UNESCAPED_UNICODE), 'is_visible' => 1, 'sort_order' => $i]);

@@ -38,7 +38,8 @@ final class Content
 
     public static function homeSections(bool $visibleOnly = true): Collection
     {
-        return HomeSection::query()->when($visibleOnly, fn ($q) => $q->where('is_visible', true))->orderBy('sort_order')->orderBy('id')->get();
+        // The old booking call-to-action band was retired; ignore any leftover row.
+        return HomeSection::query()->where('section_key', '!=', 'cta')->when($visibleOnly, fn ($q) => $q->where('is_visible', true))->orderBy('sort_order')->orderBy('id')->get();
     }
 
     public static function page(string $slug): ?Page
