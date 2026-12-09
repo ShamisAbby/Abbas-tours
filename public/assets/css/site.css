@@ -1025,3 +1025,36 @@ h1, h2, h3, h4 { font-family: var(--f-display); letter-spacing: -.015em; }
   .cat-grid .cat-card.is-open .cat-name { white-space: normal; font-size: clamp(1.7rem, 1.2rem + 1.2vw, 2.3rem); line-height: 1; max-width: 14ch; overflow-wrap: break-word; }
 }
 .dest-section .is-center-text { margin-top: 36px; }
+
+/* ---------------- Header v3: full-width bar, transparent on top, solid once scrolling ---------------- */
+.site-header { position: fixed; inset: 0 0 auto; padding-top: 0; transition: background .35s var(--ease), box-shadow .35s var(--ease), backdrop-filter .35s; }
+.site-header > .container { max-width: none; width: 100%; padding: 0; }
+.site-header .nav-card { border-radius: 0; box-shadow: none; background: transparent; padding: 16px max(20px, calc((100vw - var(--container)) / 2 + 24px)); transition: padding .35s var(--ease), background .35s var(--ease); }
+.site-header .topbar { max-width: none; width: 100%; padding: 10px max(20px, calc((100vw - var(--container)) / 2 + 24px)) 0; margin: 0; }
+.site-header .mega { left: max(20px, calc((100vw - var(--container)) / 2 + 24px)); right: max(20px, calc((100vw - var(--container)) / 2 + 24px)); }
+.site-header .has-drop, .site-header .has-mega { position: relative; }
+.site-header .has-mega { position: static !important; }
+/* inner pages: frosted "mirror" bar over the cream page head */
+.site-header { background: rgba(255, 240, 230, .55); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); }
+/* home: fully transparent over the hero photo, white text */
+.is-home .site-header:not(.is-stuck) { background: linear-gradient(to bottom, rgba(20, 12, 6, .45), transparent); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.is-home .site-header:not(.is-stuck) .nav-links > li > a,
+.is-home .site-header:not(.is-stuck) .nav-drop,
+.is-home .site-header:not(.is-stuck) .brand,
+.is-home .site-header:not(.is-stuck) .nav-icon,
+.is-home .site-header:not(.is-stuck) .nav-burger { color: #fff; }
+.is-home .site-header:not(.is-stuck) .nav-links > li > a:hover,
+.is-home .site-header:not(.is-stuck) .nav-drop:hover { color: #fff; opacity: .8; }
+.is-home .site-header:not(.is-stuck) .nav-icon { border-color: rgba(255, 255, 255, .5); }
+/* scrolled: solid bar with shadow */
+.site-header.is-stuck { position: fixed; animation: none; background: rgba(255, 255, 255, .96); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 12px 30px -20px rgba(20, 10, 0, .45); }
+.site-header.is-stuck .nav-card { background: transparent; padding-top: 10px; padding-bottom: 10px; backdrop-filter: none; }
+@media (max-width: 640px) { .site-header .nav-card { padding: 12px 16px; } }
+
+/* ---------------- Hero: always one full screen ---------------- */
+.hero { height: 100vh; height: 100svh; min-height: 100svh; }
+.hero-title { font-size: clamp(3.2rem, 1.8rem + 9.6vw, min(11rem, 15vh)); }
+.hero-inner { padding-top: calc(var(--header-h) + 40px); padding-bottom: clamp(24px, 5vh, 60px); }
+.hero-tours { padding-bottom: clamp(20px, 5vh, 44px); }
+@media (max-height: 760px) { .hero-text { font-size: 1.05rem; } .hero-actions { margin-top: 16px; } .hero-tour-img img { height: 100px; } }
+.is-home .site-header:not(.is-stuck) .nav-burger { background: rgba(255,255,255,.18); }
