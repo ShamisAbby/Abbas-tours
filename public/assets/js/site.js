@@ -192,4 +192,21 @@ document.addEventListener('alpine:init', () => {
       else fetch(appUrl('/a'), { method: 'POST', body: data, keepalive: true, credentials: 'omit' });
     } catch (e) { /* ignore */ }
   });
+
+  /* Image frames: lazy images sit in a softly shimmering frame and fade in once they have loaded. */
+  document.addEventListener('DOMContentLoaded', () => {
+    const SKIP = '.hero-bg, .brand, .site-footer .brand, [data-no-frame]';
+    const prep = (img) => {
+      if (img.__framed || img.complete || img.closest(SKIP)) return;
+      img.__framed = true;
+      const frame = (img.parentElement && img.parentElement.tagName === 'PICTURE' ? img.parentElement.parentElement : img.parentElement);
+      if (!frame) return;
+      frame.classList.add('img-frame');
+      img.classList.add('img-wait');
+      const done = () => { img.classList.remove('img-wait'); img.classList.add('img-ready'); frame.classList.remove('img-frame'); };
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', () => { frame.classList.remove('img-frame'); img.classList.remove('img-wait'); }, { once: true });
+    };
+    document.querySelectorAll('img[loading="lazy"]').forEach(prep);
+  });
 })();

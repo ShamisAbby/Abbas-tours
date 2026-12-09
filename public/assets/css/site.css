@@ -1238,3 +1238,12 @@ h1, h2, h3, h4, h5, h6, .hero-title, .page-title, .h-display, .tour-title, .dest
 .site-header .mega { max-height: calc(100vh - 110px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .site-header .mega-title { font-size: 1.02rem; line-height: 1.2; }
 .mega-feature { min-height: 0; height: 100%; }
+
+/* ---- Image frames: shimmer while a lazy image loads, then a soft fade-in ---- */
+.img-frame { background: linear-gradient(100deg, #f0e3d8 30%, #fbf3ec 50%, #f0e3d8 70%) 0 0 / 220% 100%; animation: imgShimmer 1.4s linear infinite; }
+.img-wait { opacity: 0; }
+.img-ready { animation: imgFade .6s var(--ease) both; }
+@keyframes imgShimmer { to { background-position: -220% 0; } }
+@keyframes imgFade { from { opacity: 0; } to { opacity: 1; } }
+.is-center .img-frame, .section-dark .img-frame, .dest-section .img-frame { background-color: #2a1f17; background-image: linear-gradient(100deg, #2a1f17 30%, #3a2c21 50%, #2a1f17 70%); }
+@media (prefers-reduced-motion: reduce) { .img-frame { animation: none; } .img-ready { animation: none; } }
