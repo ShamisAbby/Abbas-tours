@@ -1095,3 +1095,18 @@ h1, h2, h3, h4 { font-family: var(--f-display); letter-spacing: -.015em; }
 .hero .hero-title { max-width: 12em; }
 .hero .hero-badge { bottom: auto; top: calc(var(--header-h) + 36px); }
 .hero .hero-inner { position: static; }
+
+/* ---- Header v4: cross-fading layers so transparent → white (with a small shadow) animates smoothly ---- */
+.site-header, .is-home .site-header:not(.is-stuck), .site-header.is-stuck { background: transparent !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.site-header::before, .site-header::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; transition: opacity .4s var(--ease); }
+.site-header > .container, .site-header > .topbar { position: relative; z-index: 1; }
+/* resting layer: gradient veil over the hero on the home page, frosted cream on inner pages */
+.site-header::before { background: rgba(255, 240, 230, .55); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); opacity: 1; }
+.is-home .site-header::before { background: linear-gradient(to bottom, rgba(20, 12, 6, .45), transparent); backdrop-filter: none; -webkit-backdrop-filter: none; }
+/* scrolled layer: white bar with a small shadow */
+.site-header::after { background: rgba(255, 255, 255, .96); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 4px 14px -4px rgba(20, 10, 0, .18), 0 1px 0 rgba(20, 10, 0, .06); opacity: 0; }
+.site-header.is-stuck::before { opacity: 0; }
+.site-header.is-stuck::after { opacity: 1; }
+/* text colour, padding fade along with it */
+.site-header .nav-links > li > a, .site-header .nav-drop, .site-header .brand, .site-header .nav-icon, .site-header .nav-burger { transition: color .35s var(--ease), background .35s var(--ease), border-color .35s var(--ease), opacity .2s; }
+.site-header .nav-card { transition: padding .4s var(--ease); }
