@@ -31,6 +31,7 @@ $noindex = seo()->get('noindex') || ! app()->isProduction();
 <link rel="icon" href="{{ Settings::get('favicon') ? media_url(Settings::get('favicon')) : vasset('img/favicon.svg') }}">
 <link rel="preload" href="{!! url('assets/fonts/bebas-neue-latin.woff2') !!}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{!! url('assets/fonts/urbanist-latin.woff2') !!}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{!! vasset('css/cselect.css') !!}">
 <link rel="stylesheet" href="{!! vasset('css/site.css') !!}">
 {!! seo()->jsonLd() !!}
 @yield('head')
@@ -52,6 +53,7 @@ $noindex = seo()->get('noindex') || ! app()->isProduction();
 <button class="to-top" type="button" x-show="scrolled" x-transition.opacity @click="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Nach oben">{!! icon('arrow-up') !!}</button>
 <script>window.APP_BASE = {!! json_encode(rtrim((string) parse_url((string) config('app.url'), PHP_URL_PATH), '/')) !!};</script>
 <script src="{!! vasset('js/site.js') !!}" defer></script>
+<script src="{!! vasset('js/cselect.js') !!}" defer></script>
 <script src="{!! vasset('js/motion.js') !!}" defer></script>
 @yield('scripts')
 <script src="{!! vasset('vendor/alpine.min.js') !!}" defer></script>

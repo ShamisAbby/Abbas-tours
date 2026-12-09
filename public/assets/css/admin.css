@@ -371,3 +371,8 @@ tr.is-dragging { opacity: .55; background: var(--brand-soft); outline: 2px dashe
 .btn, .icon-btn { transition: transform .25s var(--ease), background .2s, border-color .2s, color .2s, box-shadow .25s; }
 .btn:active, .icon-btn:active { --press: .97; }
 .btn-primary:hover { box-shadow: 0 4px 10px -6px rgba(186, 104, 39, .7); }
+/* custom selects: compact like the other admin inputs */
+.cs-btn { padding: 9px 12px; border: 1px solid #ddd5cd; font-size: .95rem; }
+.cs-btn:hover { border-color: #cbbfb4; }
+.filters > .cs { flex: 0 1 190px; }
+.cs-list { font-size: .95rem; }

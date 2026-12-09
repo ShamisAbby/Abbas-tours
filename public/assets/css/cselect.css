@@ -1,0 +1,30 @@
+/* Custom select dropdowns. Colours come from each stylesheet's own variables. */
+.cs { position: relative; display: block; width: 100%; min-width: 0; }
+.cs-native { position: absolute !important; inset: auto 0 0 0 !important; width: 100% !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important; padding: 0 !important; border: 0 !important; margin: 0 !important; }
+.cs-btn { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; text-align: left; cursor: pointer; font: inherit; color: var(--ink, #252525); background: #fff; border: 1.5px solid var(--line, #ebe5df); border-radius: 8px; padding: 13px 15px; transition: border-color .2s, box-shadow .2s, background .2s; }
+.cs-btn:hover { border-color: var(--brand, #ba6827); }
+.cs-btn:focus-visible, .cs.is-open .cs-btn { outline: none; border-color: var(--brand, #ba6827); box-shadow: 0 0 0 4px rgba(186, 104, 39, .16); }
+.cs-btn.is-invalid { border-color: var(--danger, #b3261e); }
+.cs-btn:disabled { opacity: .55; cursor: not-allowed; }
+.cs-val { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-chev { flex: none; color: var(--brand-ink, var(--brand, #ba6827)); transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+.cs.is-open .cs-chev { transform: rotate(180deg); }
+/* site: search panel and filters */
+.select > .cs + .icon, .select:has(.cs) > .icon { display: none; }
+.select .cs-btn { padding: 15px 18px; border: 1px solid #ecd3bf; border-radius: 6px; background: var(--cream-2, #fdf1e7); color: var(--brand-dark, #8a4a1a); font-size: .98rem; }
+.search-panel .select .cs-btn { background: #fff8f2; }
+.filters .select .cs-btn { background: #fff; color: var(--ink, #252525); border-color: var(--line, #ebe5df); }
+.filters > .cs { flex: 0 1 190px; }
+/* popup */
+.cs-list { position: fixed; z-index: 2000; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; padding: 6px; background: #fff; color: var(--ink, #252525); border: 1px solid var(--line, #ebe5df); border-radius: 14px; box-shadow: 0 24px 50px -18px rgba(40, 20, 4, .45), 0 6px 14px -8px rgba(40, 20, 4, .18); opacity: 0; transform: translateY(-6px) scale(.98); transform-origin: top center; transition: opacity .18s ease, transform .22s cubic-bezier(.2, .7, .2, 1); font: 500 .98rem/1.35 var(--f-body, var(--f, system-ui, sans-serif)); scrollbar-width: thin; scrollbar-color: #e3d3c6 transparent; }
+.cs-list.is-up { transform-origin: bottom center; transform: translateY(6px) scale(.98); }
+.cs-list.is-on { opacity: 1; transform: none; }
+.cs-opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 9px; cursor: pointer; transition: background .12s, color .12s; }
+.cs-opt > span { min-width: 0; overflow-wrap: break-word; }
+.cs-check { flex: none; color: var(--brand, #ba6827); opacity: 0; transform: scale(.6); transition: opacity .2s, transform .3s cubic-bezier(.34, 1.56, .64, 1); }
+.cs-opt.is-sel { font-weight: 700; color: var(--brand-dark, #8a4a1a); }
+.cs-opt.is-sel .cs-check { opacity: 1; transform: none; }
+.cs-opt.is-hl { background: var(--cream, #fff0e6); }
+.cs-opt.is-disabled { opacity: .45; cursor: not-allowed; }
+.cs-group { padding: 10px 12px 4px; font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #78716c); }
+@media (prefers-reduced-motion: reduce) { .cs-list, .cs-chev, .cs-check { transition: none; } }

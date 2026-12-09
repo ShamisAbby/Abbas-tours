@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
 <title>@hasSection('title')@yield('title')@else{{ $title ?? 'Sign in' }}@endif · {{ $company }}</title>
 <link rel="icon" href="{!! vasset('img/favicon.svg') !!}">
+<link rel="stylesheet" href="{!! vasset('css/cselect.css') !!}">
 <link rel="stylesheet" href="{!! vasset('css/admin.css') !!}">
 </head>
 <body>

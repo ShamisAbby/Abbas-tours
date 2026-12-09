@@ -51,6 +51,7 @@ $nav = [
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <title>{{ ($title ?? 'Dashboard') . ' · Admin · ' . $company }}</title>
 <link rel="icon" href="{!! vasset('img/favicon.svg') !!}">
+<link rel="stylesheet" href="{!! vasset('css/cselect.css') !!}">
 <link rel="stylesheet" href="{!! vasset('css/admin.css') !!}">
 @yield('head')
 </head>
@@ -154,6 +155,7 @@ $nav = [
 
 <script>window.ADMIN = { base: {!! json_encode(url('admin')) !!}, token: {!! json_encode(csrf_token()) !!} };</script>
 <script src="{!! vasset('js/admin.js') !!}"></script>
+<script src="{!! vasset('js/cselect.js') !!}" defer></script>
 @yield('scripts')
 <script src="{!! vasset('vendor/alpine.min.js') !!}" defer></script>
 </body>
