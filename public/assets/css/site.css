@@ -1297,3 +1297,8 @@ h1, h2, h3, h4, h5, h6, .hero-title, .page-title, .h-display, .tour-title, .dest
 .tour-card-cta { display: inline-flex; align-items: center; gap: 8px; color: var(--ink, #252525); font-weight: 600; font-size: .9rem; text-decoration: none; white-space: nowrap; }
 .tour-card-cta .go { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--secondary, #fff0e6); color: var(--brand, #ba6827); transition: background .3s var(--ease), color .3s var(--ease), transform .3s var(--ease); }
 .tour-card:hover .tour-card-cta .go, .tour-card-cta:hover .go { background: var(--brand, #ba6827); color: #fff; transform: translateX(3px); }
+
+/* Tour carousels: three cards at a time on desktop, two on tablet, one on phones */
+.card-track { grid-auto-columns: calc((100% - 2 * 26px) / 3); gap: 26px; }
+@media (max-width: 1000px) { .card-track { grid-auto-columns: calc((100% - 26px) / 2); } }
+@media (max-width: 640px) { .card-track { grid-auto-columns: 100%; gap: 16px; } }
