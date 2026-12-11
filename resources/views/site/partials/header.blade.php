@@ -77,7 +77,7 @@ $renderLink = function (array $item): string {
   <div class="mnav-backdrop" x-show="mobileNav" x-transition.opacity x-cloak @click="mobileNav = false"></div>
   <aside class="mnav" :class="{ 'is-open': mobileNav }" aria-label="Mobiles Menü" x-cloak :inert="!mobileNav">
     <div class="mnav-head">
-      <span class="brand-text">{{ $company }}</span>
+      <a class="brand" href="{!! url('/') !!}" aria-label="{{ $company }} – Startseite">@if ($logo)<img src="{{ media_url($logo) }}" alt="{{ $company }}" width="150" height="48">@else<span class="brand-text">{{ $company }}</span>@endif</a>
       <button type="button" class="nav-icon" @click="mobileNav = false" aria-label="Menü schließen">{!! icon('close') !!}</button>
     </div>
     <ul class="mnav-links">

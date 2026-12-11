@@ -1260,3 +1260,12 @@ h1, h2, h3, h4, h5, h6, .hero-title, .page-title, .h-display, .tour-title, .dest
 @media (max-width: 900px) {
   .site-header .brand img, .site-header.is-stuck .brand img { height: 52px; max-height: 52px; max-width: 160px; }
 }
+
+/* Mobile menu: full-width on phones so nothing of the header (logo) peeks out beside it */
+.mnav-head .brand img { height: 52px; max-height: 52px; max-width: 170px; width: auto; filter: none; }
+@media (max-width: 640px) {
+  .mnav { width: 100vw; }
+  .mnav-backdrop { display: none; }
+  .mnav-links { padding: 8px 18px; }
+  .mnav-foot { padding: 18px 20px calc(24px + env(safe-area-inset-bottom)); }
+}
