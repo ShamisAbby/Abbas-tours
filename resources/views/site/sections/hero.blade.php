@@ -5,7 +5,7 @@ $tours = $s['tours']; @endphp
     $slides = array_values(array_filter(array_merge([$s['image'] ?: 'assets/img/scenes/hero-zanzibar.jpg'], array_map(fn ($x) => is_array($x) ? ($x['path'] ?? '') : (string) $x, (array) ($d['slides'] ?? [])))));
     // Nothing chosen in the admin yet: fade through a few real photos instead of a single picture.
     if (! $s['image'] && count($slides) === 1) {
-        $slides = ['assets/img/scenes/hero-zanzibar.jpg', 'assets/img/scenes/safari-balloon.jpg', 'assets/img/scenes/kilimanjaro.jpg'];
+        $slides = ['assets/img/scenes/hero-zanzibar.jpg', 'assets/img/scenes/beach.jpg', 'assets/img/scenes/safari-balloon.jpg', 'assets/img/scenes/kilimanjaro.jpg'];
     }
   @endphp
   <div class="hero-bg" @if (count($slides) > 1) x-data="heroSlides({{ count($slides) }})" @endif>
