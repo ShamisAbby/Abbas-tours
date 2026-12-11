@@ -1279,3 +1279,21 @@ h1, h2, h3, h4, h5, h6, .hero-title, .page-title, .h-display, .tour-title, .dest
 .site-header .mnav .brand, .is-home .site-header:not(.is-stuck) .mnav .brand { color: var(--ink) !important; }
 .site-header .mnav .brand img, .is-home .site-header:not(.is-stuck) .mnav .brand img { filter: none !important; }
 .site-header .mnav .mnav-links a, .site-header .mnav .mnav-links button { color: var(--ink) !important; }
+
+/* Tour cards refresh */
+.tour-card { border-radius: 20px; background: #fff; }
+.tour-card-media { aspect-ratio: 3 / 2; }
+.tour-card-media::after { content: ""; position: absolute; inset: auto 0 0 0; height: 38%; background: linear-gradient(to top, rgba(37,37,37,.28), transparent); pointer-events: none; }
+.tour-card-media .chip { z-index: 2; }
+.tour-card-body { padding: 18px 22px 20px; gap: 0; }
+.tour-card-facts { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.tour-card-facts li { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: var(--secondary, #fff0e6); color: #7a4318; font-size: .8rem; font-weight: 500; line-height: 1.2; }
+.tour-card-facts li .icon { flex: none; color: var(--brand, #ba6827); }
+.tour-card-title { font-size: 1.22rem; margin-bottom: 8px; }
+.tour-card-text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 16px; font-size: .93rem; }
+.tour-card-foot { border-top: 1px solid rgba(186,104,39,.16); padding-top: 14px; align-items: center; }
+.tour-card-foot .price { margin: 0; font-size: .95rem; }
+.tour-card-foot .price .on-request { font-size: .9rem; color: var(--brand, #ba6827); }
+.tour-card-cta { display: inline-flex; align-items: center; gap: 8px; color: var(--ink, #252525); font-weight: 600; font-size: .9rem; text-decoration: none; white-space: nowrap; }
+.tour-card-cta .go { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--secondary, #fff0e6); color: var(--brand, #ba6827); transition: background .3s var(--ease), color .3s var(--ease), transform .3s var(--ease); }
+.tour-card:hover .tour-card-cta .go, .tour-card-cta:hover .go { background: var(--brand, #ba6827); color: #fff; transform: translateX(3px); }
