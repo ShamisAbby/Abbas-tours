@@ -20,7 +20,7 @@ $socials = array_filter([
         <h2 id="nl-title">Newsletter</h2>
         <p>Neue Ausflüge, Safari-Tipps und Insider-Wissen zu Sansibar &amp; Tansania – selten, persönlich und jederzeit abbestellbar.</p>
       </div>
-      <form class="newsletter-form" method="post" action="{{ route('newsletter.subscribe') }}">
+      <form class="newsletter-form" method="post" action="{!! url('newsletter') !!}">
         @csrf{!! form_guard() !!}
         <input type="hidden" name="source" value="footer">
         @if ($m = session('nl_ok'))<div class="alert alert-success" role="status">{!! icon('check') !!}<span>{{ $m }}</span></div>@endif
