@@ -1252,3 +1252,11 @@ h1, h2, h3, h4, h5, h6, .hero-title, .page-title, .h-display, .tour-title, .dest
 .dest-section { background: #fff0e6; }
 .dest-section .cover-card { box-shadow: 0 34px 50px -34px rgba(60, 28, 0, .5); }
 .dest-section .img-frame { background-color: #f1dccb; background-image: linear-gradient(100deg, #f1dccb 30%, #f8e8db 50%, #f1dccb 70%); }
+
+/* Logo size */
+.site-header .brand img { height: 68px; max-height: 68px; width: auto; max-width: 220px; object-fit: contain; transition: height .3s ease, max-height .3s ease; }
+.site-header.is-stuck .brand img { height: 58px; max-height: 58px; }
+.is-home .site-header:not(.is-stuck) .brand img { filter: drop-shadow(0 0 10px rgba(255, 255, 255, .55)) drop-shadow(0 0 2px rgba(255, 255, 255, .6)); }
+@media (max-width: 900px) {
+  .site-header .brand img, .site-header.is-stuck .brand img { height: 52px; max-height: 52px; max-width: 160px; }
+}
