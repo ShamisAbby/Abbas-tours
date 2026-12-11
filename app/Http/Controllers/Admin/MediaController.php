@@ -56,7 +56,14 @@ class MediaController extends AdminController
 
     public function picker(Request $r): JsonResponse
     {
-        return response()->json(['items' => $this->query($r)->limit(120)->get()->map(fn ($m) => $this->item($m))->all()]);
+        $per = 60;
+        $page = max(1, (int) $r->query('page', 1));
+        $rows = $this->query($r)->offset(($page - 1) * $per)->limit($per + 1)->get();
+
+        return response()->json([
+            'items' => $rows->take($per)->map(fn ($m) => $this->item($m))->values()->all(),
+            'has_more' => $rows->count() > $per,
+        ]);
     }
 
     public function upload(Request $r): JsonResponse

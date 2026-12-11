@@ -138,11 +138,12 @@ $nav = [
       <button type="button" class="icon-btn" @click="picker.open = false" aria-label="Close">{!! icon('close') !!}</button>
     </div>
     <p class="muted small" x-show="picker.uploading">Uploading…</p>
-    <div class="picker-grid">
+    <div class="picker-grid" @scroll.passive="pickerScroll($el)">
       <template x-for="m in picker.items" :key="m.id">
         <button type="button" class="picker-item" @click="pickMedia(m)"><img :src="m.thumb" :alt="m.alt || ''"><span x-text="m.name"></span></button>
       </template>
       <p class="muted" x-show="!picker.items.length && !picker.loading">No images yet — upload one.</p>
+      <p class="muted small picker-more" x-show="picker.loading && picker.items.length">Loading more…</p>
     </div>
   </div>
 </div>

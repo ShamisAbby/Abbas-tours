@@ -16,7 +16,7 @@
     Alpine.data('admin', () => ({
       moreOpen: false,
       confirm: { open: false, title: '', message: '', label: 'Confirm', danger: true, form: null, submitter: null },
-      picker: { open: false, items: [], q: '', loading: false, uploading: false, target: null },
+      picker: { open: false, items: [], q: '', loading: false, uploading: false, target: null, page: 1, more: false },
       toast: { show: false, message: '', error: false, action: null, ms: 3500, stamp: 0 },
 
       init() {
@@ -71,11 +71,21 @@
         this.picker.open = true;
         this.loadMedia();
       },
-      async loadMedia() {
+      async loadMedia(append = false) {
+        if (this.picker.loading) return;
         this.picker.loading = true;
-        try { this.picker.items = (await api('/media/picker?q=' + encodeURIComponent(this.picker.q || ''))).items; }
+        const page = append ? this.picker.page + 1 : 1;
+        try {
+          const res = await api('/media/picker?page=' + page + '&q=' + encodeURIComponent(this.picker.q || ''));
+          this.picker.items = append ? this.picker.items.concat(res.items) : res.items;
+          this.picker.page = page;
+          this.picker.more = !!res.has_more;
+        }
         catch (e) { this.notify(e.message, true); }
         this.picker.loading = false;
+      },
+      pickerScroll(el) {
+        if (this.picker.more && !this.picker.loading && el.scrollTop + el.clientHeight >= el.scrollHeight - 160) this.loadMedia(true);
       },
       async pickerUpload(ev) {
         const files = [...ev.target.files];

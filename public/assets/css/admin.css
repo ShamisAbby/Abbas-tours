@@ -431,3 +431,14 @@ form > .tabs button.is-active .count { background: rgba(255, 255, 255, .25); }
   .split { grid-template-columns: 1fr; }
   .split > aside { position: static; }
 }
+
+/* Media picker: scroll instead of squashing thumbnails */
+.dialog-panel.is-wide { height: min(86vh, 820px); overflow: hidden; }
+.picker-head { flex: none; }
+.picker-grid { flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; align-content: start; grid-auto-rows: max-content; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; padding: 2px 6px 4px 2px; scrollbar-width: thin; scrollbar-color: #d9cfc6 transparent; }
+.picker-item { display: block; min-width: 0; border-radius: 10px; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.picker-item:hover { transform: translateY(-2px); }
+.picker-item img { display: block; height: 124px; background: var(--bg); }
+.picker-item span { padding: 7px 9px; font-size: .78rem; color: var(--ink-2); }
+@media (max-width: 640px) { .dialog-panel.is-wide { height: 92vh; padding: 18px; } .picker-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); } .picker-item img { height: 96px; } }
+.picker-more { grid-column: 1 / -1; text-align: center; padding: 8px 0; }
