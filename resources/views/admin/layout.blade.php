@@ -154,6 +154,7 @@ $nav = [
 </div>
 
 <script>window.ADMIN = { base: {!! json_encode(url('admin')) !!}, token: {!! json_encode(csrf_token()) !!} };</script>
+<script src="{!! vasset('js/pwtoggle.js') !!}" defer></script>
 <script src="{!! vasset('js/admin.js') !!}"></script>
 <script src="{!! vasset('js/cselect.js') !!}" defer></script>
 @yield('scripts')

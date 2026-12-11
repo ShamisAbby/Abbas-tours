@@ -376,3 +376,11 @@ tr.is-dragging { opacity: .55; background: var(--brand-soft); outline: 2px dashe
 .cs-btn:hover { border-color: #cbbfb4; }
 .filters > .cs { flex: 0 1 190px; }
 .cs-list { font-size: .95rem; }
+
+/* Show/hide password */
+.pw-wrap { position: relative; display: block; }
+.pw-wrap > input { width: 100%; padding-right: 46px; }
+.pw-toggle { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); width: 34px; height: 34px; display: grid; place-items: center; border: 0; background: transparent; color: #7a7570; border-radius: 8px; cursor: pointer; transition: color .2s, background .2s; }
+.pw-toggle:hover { color: #ba6827; background: rgba(186, 104, 39, .1); }
+.pw-toggle:focus-visible { outline: 2px solid #ba6827; outline-offset: 1px; }
+.auth-forgot { display: block; margin-top: 14px; text-align: center; font-weight: 600; color: #ba6827; }

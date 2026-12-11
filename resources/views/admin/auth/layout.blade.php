@@ -19,5 +19,6 @@
     </div>
   </div>
 </div>
+<script src="{!! vasset('js/pwtoggle.js') !!}" defer></script>
 </body>
 </html>

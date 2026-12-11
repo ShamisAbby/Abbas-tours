@@ -9,5 +9,5 @@
   {!! f_text('password', 'Password', '', ['type' => 'password', 'required' => true, 'autocomplete' => 'current-password']) !!}
   <button class="btn btn-primary" style="width:100%">Sign in</button>
 </form>
-<p class="small" style="margin-top:16px"><a href="{!! url('admin/forgot-password') !!}">Forgot your password?</a></p>
+<a class="auth-forgot" href="{!! url('admin/forgot-password') !!}">Forgot your password? Reset it by email</a>
 @endsection
