@@ -1269,3 +1269,13 @@ h1, h2, h3, h4, h5, h6, .hero-title, .page-title, .h-display, .tour-title, .dest
   .mnav-links { padding: 8px 18px; }
   .mnav-foot { padding: 18px 20px calc(24px + env(safe-area-inset-bottom)); }
 }
+
+/* Mobile menu fixes:
+   - a transform on the stuck header turned it into the containing block of the fixed drawer, clipping it to the header height
+   - the white nav-icon colour used over the dark hero made the close button invisible on the white drawer */
+.site-header, .site-header.is-stuck { transform: none !important; }
+.site-header .mnav .nav-icon, .is-home .site-header:not(.is-stuck) .mnav .nav-icon { color: var(--ink) !important; border-color: var(--line) !important; background: #fff !important; }
+.site-header .mnav .nav-icon:hover { color: var(--brand) !important; border-color: var(--brand) !important; }
+.site-header .mnav .brand, .is-home .site-header:not(.is-stuck) .mnav .brand { color: var(--ink) !important; }
+.site-header .mnav .brand img, .is-home .site-header:not(.is-stuck) .mnav .brand img { filter: none !important; }
+.site-header .mnav .mnav-links a, .site-header .mnav .mnav-links button { color: var(--ink) !important; }
