@@ -1332,3 +1332,54 @@ h1, h2, h3, h4, h5, h6, .hero-title, .page-title, .h-display, .tour-title, .dest
 @media (max-width: 640px) { .footer-grid { grid-template-columns: 1fr; gap: 32px; } .newsletter-row { flex-direction: column; } .newsletter-row .btn { width: 100%; justify-content: center; } .site-footer { padding-top: 46px; } .newsletter { margin-bottom: 44px; border-radius: 20px; } }
 .newsletter-form .alert { margin: 0 0 14px; font-size: .9rem; }
 @media (max-width: 640px) { .newsletter-row input[type=email] { flex: none; width: 100%; } }
+
+/* ---------------- Tour details polish ---------------- */
+.gallery-1 .gallery-item.is-main { grid-row: auto; }
+.gallery-1 { grid-template-rows: clamp(300px, 42vw, 520px); }
+.gallery-item { border-radius: 18px; box-shadow: 0 24px 50px -32px rgba(60,33,12,.55); }
+.tour-hero { background: linear-gradient(180deg, var(--cream) 0, var(--cream) 70%, #fff 70%); }
+.tour-title { font-size: clamp(2.1rem, 1.3rem + 2.8vw, 3.8rem); max-width: 22ch; }
+.tour-facts { gap: 10px; margin: 18px 0 32px; }
+.tour-facts li { padding: 8px 15px; border-radius: 999px; background: #fff; border: 1px solid rgba(186,104,39,.18); font-size: .92rem; box-shadow: 0 8px 20px -16px rgba(60,33,12,.5); }
+.tour-layout { gap: 60px; padding-top: 18px; }
+.tour-tabs { border: 1px solid var(--line); border-radius: 999px; padding: 5px; gap: 4px; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); box-shadow: 0 14px 30px -24px rgba(60,33,12,.5); }
+.tour-tabs a { border-radius: 999px; padding: 10px 18px; font-size: .95rem; }
+.tour-tabs a:hover { background: var(--cream); border-color: transparent; }
+.tour-tabs a.is-current { background: var(--brand, #ba6827); color: #fff; }
+.tour-block { border-bottom: 0; padding: 4px 0 0; margin-bottom: 44px; scroll-margin-top: 150px; }
+.block-title { position: relative; padding-bottom: 12px; margin-bottom: 20px; }
+.block-title::after { content: ""; position: absolute; left: 0; bottom: 0; width: 38px; height: 3px; border-radius: 3px; background: var(--brand, #ba6827); }
+.lead { font-size: 1.15rem; line-height: 1.65; color: var(--ink); }
+.highlight-list { grid-template-columns: 1fr 1fr; gap: 12px; }
+.highlight-list li { padding: 14px 16px; border-radius: 14px; background: var(--cream-2, #fff7f1); border: 1px solid rgba(186,104,39,.12); align-items: center; font-weight: 500; }
+.highlight-list .icon { margin-top: 0; flex: none; }
+.info-box { border-radius: 16px; border: 1px solid rgba(186,104,39,.14); }
+.incl-grid { gap: 18px; }
+.incl-grid > div { padding: 22px 24px; border-radius: 16px; }
+.incl-grid > div:first-child { background: #eef7f0; border: 1px solid #d3e8d8; }
+.incl-grid > div:last-child { background: #fbf0ee; border: 1px solid #f0d6d1; }
+.incl-grid h3 { margin: 0 0 14px; }
+#preise .price-line { display: inline-flex; align-items: baseline; gap: 10px; padding: 14px 22px; border-radius: 16px; background: var(--cream, #fff0e6); margin-bottom: 14px; }
+.price-table { border-radius: 14px; border-collapse: separate; border-spacing: 0; overflow: hidden; }
+.timeline-head { padding: 16px 0; }
+.timeline-day { background: var(--cream, #fff0e6); padding: 4px 12px; border-radius: 999px; min-width: 0; font-size: .85rem; }
+.acc-item { border-radius: 14px; transition: box-shadow .25s, border-color .25s; }
+.acc-item.is-open { border-color: rgba(186,104,39,.4); box-shadow: 0 14px 30px -24px rgba(60,33,12,.5); }
+.tour-cta { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding: 30px 34px; margin: 10px 0 44px; border-radius: 22px; color: #fff; background: radial-gradient(120% 160% at 0% 0%, #d08038, #ba6827 55%, #8f4d1a); box-shadow: 0 26px 50px -30px rgba(143,77,26,.8); }
+.tour-cta h2 { color: #fff; font-size: 1.5rem; margin: 0 0 6px; text-transform: none; }
+.tour-cta p { margin: 0; color: rgba(255,255,255,.88); max-width: 44ch; }
+.tour-cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.tour-cta .btn-primary { background: #fff; color: #8f4d1a; border-color: #fff; }
+.book-card { border-radius: 22px; padding: 30px; border: 1px solid rgba(186,104,39,.16); }
+.book-card::before { content: ""; display: block; height: 4px; margin: -30px -30px 22px; border-radius: 22px 22px 0 0; background: linear-gradient(90deg, #d08038, #ba6827); }
+.book-trust { list-style: none; margin: 4px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); display: grid; gap: 8px; font-size: .88rem; color: var(--ink-2); }
+.book-trust li { display: flex; gap: 8px; align-items: center; }
+.book-trust .icon { color: var(--success, #2e7d4f); flex: none; }
+@media (max-width: 700px) { .highlight-list, .incl-grid { grid-template-columns: 1fr; } .tour-cta { padding: 24px; } .tour-tabs { border-radius: 16px; } }
+.tour-hero { padding-bottom: 0; }
+.tour-hero + .section-tight { padding-top: 40px; }
+.tour-tabs { margin-bottom: 36px; }
+/* The generic [data-indicator] rule forced position:relative, which pushed the tab bar 96px down over the first heading. Sticky also anchors the indicator. */
+.tour-tabs[data-indicator] { position: sticky; top: 92px; }
+@media (max-width: 900px) { .tour-tabs[data-indicator] { top: 72px; } }
+.tour-tabs .tab-ind { display: none; }

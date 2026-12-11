@@ -74,7 +74,7 @@ $bookUrl = route('booking.create', ['tour' => $tour['slug']]);
 
       <div id="ueberblick" class="tour-block">
         <h2 class="block-title">Überblick</h2>
-        @if ($tour['summary'])<p class="lead">{{ $tour['summary'] }}</p>@endif
+        @if ($tour['summary'] && ! str_contains(preg_replace('/\s+/', ' ', strip_tags((string) $tour['description'])), trim($tour['summary'])))<p class="lead">{{ $tour['summary'] }}</p>@endif
         <div class="prose">{!! $tour['description'] !!}</div>
       </div>
 
@@ -160,6 +160,14 @@ $bookUrl = route('booking.create', ['tour' => $tour['slug']]);
       </div>
       @endif
 
+      <div class="tour-cta">
+        <div><h2>Noch Fragen zu dieser Reise?</h2><p>Wir beraten Sie persönlich und stellen Ihnen ein unverbindliches Angebot zusammen.</p></div>
+        <div class="tour-cta-actions">
+          <button type="button" class="btn btn-primary" @click="openQuote({{ json_encode($tour['title']) }})">Angebot anfordern</button>
+          @if ($wa)<a class="btn btn-wa" href="{{ $wa }}" target="_blank" rel="noopener">{!! icon('whatsapp', 'icon icon-sm') !!} WhatsApp</a>@endif
+        </div>
+      </div>
+
       @if ($reviews->isNotEmpty())
       <div class="tour-block">
         <h2 class="block-title">Bewertungen</h2>
@@ -181,7 +189,8 @@ $bookUrl = route('booking.create', ['tour' => $tour['slug']]);
         <a class="btn btn-primary btn-block" href="{{ $bookUrl }}">Jetzt unverbindlich anfragen</a>
         <button type="button" class="btn btn-outline btn-block" @click="openQuote({{ json_encode($tour['title']) }})">Angebot anfordern</button>
         @if ($wa)<a class="btn btn-wa btn-block" href="{{ $wa }}" target="_blank" rel="noopener">{!! icon('whatsapp', 'icon icon-sm') !!} Frage per WhatsApp</a>@endif
-        <p class="book-note">{!! icon('info', 'icon icon-xs') !!} Kostenlose Anfrage – verbindlich erst nach unserer persönlichen Bestätigung.</p>
+        <ul class="book-trust"><li>{!! icon('check', 'icon icon-xs') !!}Kostenlose &amp; unverbindliche Anfrage</li><li>{!! icon('check', 'icon icon-xs') !!}Privat geführt – nur Ihre Gruppe</li><li>{!! icon('check', 'icon icon-xs') !!}Persönliche Bestätigung durch uns</li></ul>
+        <p class="book-note">{!! icon('info', 'icon icon-xs') !!} Verbindlich wird eine Buchung erst nach unserer Bestätigung.</p>
       </div>
     </aside>
   </div>
