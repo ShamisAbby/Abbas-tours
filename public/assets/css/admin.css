@@ -384,3 +384,50 @@ tr.is-dragging { opacity: .55; background: var(--brand-soft); outline: 2px dashe
 .pw-toggle:hover { color: #ba6827; background: rgba(186, 104, 39, .1); }
 .pw-toggle:focus-visible { outline: 2px solid #ba6827; outline-offset: 1px; }
 .auth-forgot { display: block; margin-top: 14px; text-align: center; font-weight: 600; color: #ba6827; }
+
+/* ===== Tour editor polish ===== */
+form > .tabs { gap: 2px; padding: 5px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 1px 2px rgba(60, 40, 20, .04); margin-bottom: 20px; position: sticky; top: 76px; z-index: 20; }
+form > .tabs button { border: 0; border-radius: 10px; padding: 9px 15px; color: var(--muted); font-weight: 600; transition: background .2s, color .2s, box-shadow .2s; }
+form > .tabs button:hover { background: var(--bg); color: var(--ink); }
+form > .tabs button.is-active { background: var(--brand); color: #fff; box-shadow: 0 6px 14px -8px rgba(186, 104, 39, .9); border: 0; }
+form > .tabs .count { background: rgba(0, 0, 0, .07); color: inherit; font-weight: 700; }
+form > .tabs button.is-active .count { background: rgba(255, 255, 255, .25); }
+
+.split .card { border-radius: 16px; box-shadow: 0 1px 2px rgba(60, 40, 20, .04), 0 14px 30px -26px rgba(60, 40, 20, .35); padding: 26px; }
+.split .card + .card { margin-top: 20px; }
+.split .field { margin-bottom: 20px; }
+.split .field > label, .split .field > .label { font-size: .86rem; letter-spacing: .01em; color: var(--ink); }
+.split .field .hint { display: block; margin-top: 1px; }
+.split .field > label .hint { display: inline; }
+.split .form-grid { gap: 0 22px; }
+.split .card-head { padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+
+/* URL field */
+.input-group { display: flex; align-items: stretch; width: 100%; }
+.input-group > span { display: inline-flex; align-items: center; padding: 0 14px; background: #f4efea; border: 1px solid #ddd5cd; border-right: 0; border-radius: 10px 0 0 10px; color: var(--muted); font-size: .92rem; }
+.input-group > input { flex: 1; min-width: 0; width: auto; padding: 10px 14px; border: 1px solid #ddd5cd; border-radius: 0 10px 10px 0 !important; background: #fff; font: inherit; transition: border-color .15s, box-shadow .15s; }
+.input-group > input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(186, 104, 39, .15); }
+
+/* Radio options as selectable rows */
+.field > .check:has(input[type=radio]) { align-items: center; margin: 0 0 8px; padding: 13px 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; transition: border-color .2s, background .2s, box-shadow .2s; }
+.field > .check:has(input[type=radio]):hover { border-color: #e2c9b3; background: #fffaf6; }
+.field > .check:has(input[type=radio]:checked) { border-color: var(--brand); background: var(--cream); box-shadow: 0 0 0 3px rgba(186, 104, 39, .12); }
+.field > .check:has(input[type=radio]) input { margin-top: 0; }
+.field > .check:has(input[type=radio]) .muted { font-size: .84rem; font-weight: 400; }
+
+/* Sidebar */
+.split > aside .card { padding: 22px; }
+.split > aside .card-title { font-size: 1.05rem; }
+.split > aside .btn-primary { width: 100%; justify-content: center; padding: 12px 16px; border-radius: 10px; font-size: .98rem; box-shadow: 0 10px 18px -12px rgba(186, 104, 39, .9); }
+.split > aside .alert { border-radius: 14px; font-size: .86rem; }
+.split .progress, .split .meter { height: 8px; border-radius: 99px; }
+
+/* Checklist items */
+.checklist label.check { padding: 10px 12px; border-radius: 10px; margin: 0; }
+.checklist label.check:hover { background: var(--bg); }
+
+@media (max-width: 980px) {
+  form > .tabs { position: static; overflow-x: auto; }
+  .split { grid-template-columns: 1fr; }
+  .split > aside { position: static; }
+}
