@@ -594,3 +594,25 @@ html, body { max-width: 100%; overflow-x: clip; }
 .tx-tag { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; align-items: center; gap: 8px; }
 .tx-tag input { min-width: 0; }
 .tx-count { min-width: 26px; text-align: center; padding: 3px 8px; border-radius: 999px; background: #fff0e6; color: var(--brand); font-size: .78rem; font-weight: 700; }
+
+/* ---------------- Administrators ---------------- */
+.ua { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.ua-av { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #fff0e6; color: var(--brand); font-weight: 700; }
+.ua-t { display: flex; flex-direction: column; min-width: 0; }
+.ua-t .sub { overflow-wrap: anywhere; }
+.role-chip { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--bg); font-size: .82rem; font-weight: 600; white-space: nowrap; }
+.table-admins tbody tr:hover { background: #fbf7f3; }
+@media (max-width: 960px) {
+  .card-flush:has(.table-admins) { background: transparent; border: 0; box-shadow: none; }
+  .table-admins, .table-admins tbody { display: block; }
+  .table-admins tr { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 12px; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 10px 24px -20px rgba(60,33,12,.5); }
+  .table-admins td { display: block; padding: 0; border: 0; background: transparent !important; }
+  .table-admins td::before { display: none !important; }
+  .table-admins td[data-label="Name"] { order: 1; flex: 1 1 0; min-width: 0; }
+  .table-admins td[data-label="Status"] { order: 2; }
+  .table-admins td[data-label="Role"] { order: 3; margin-top: 8px; }
+  .table-admins td[data-label="Last sign-in"] { order: 4; margin-top: 8px; font-size: .8rem; margin-left: auto; }
+  .table-admins td[data-label="Last sign-in"]::before { display: inline !important; content: "Last sign-in: "; }
+  .table-admins td[data-label="Permissions"] { order: 5; flex: 0 0 100%; margin-top: 6px; padding: 10px 12px; background: var(--bg) !important; border-radius: 10px; font-size: .82rem; color: var(--ink-2); line-height: 1.5; }
+  .table-admins td.actions { order: 6; flex: 0 0 100%; display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; padding-top: 10px; border-top: 1px dashed var(--line); }
+}
