@@ -1372,3 +1372,4 @@ h1, h2, h3, h4, h5, h6, .hero-title, .page-title, .h-display, .tour-title, .dest
 .booking legend { float: none; display: block; width: 100%; padding: 0; margin: 0 0 6px; }
 .booking .form-grid { clear: both; width: 100%; }
 @media (max-width: 640px) { .wizard-actions .btn { width: 100%; justify-content: center; } .wizard-actions .btn-primary { order: -1; } }
+.prose + .section-head, .prose ~ .section-head { margin-top: 56px; }
