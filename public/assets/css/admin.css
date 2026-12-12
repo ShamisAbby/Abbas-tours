@@ -556,3 +556,28 @@ html, body { max-width: 100%; overflow-x: clip; }
 .faq-answer { margin: 6px 0 0; color: var(--muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 80ch; }
 .faq-edit { margin-top: 14px; padding-top: 16px; border-top: 1px dashed var(--line); }
 @media (max-width: 640px) { .faq-item { padding: 14px; } .faq-head > strong { font-size: .95rem; } }
+
+/* ---------------- Blog list ---------------- */
+.table-blog tbody tr:hover { background: #fbf7f3; }
+@media (max-width: 960px) {
+  .filters-inline { display: flex; flex-wrap: nowrap; align-items: flex-end; gap: 10px; }
+  .filters-inline .field-grow { flex: 1 1 auto; min-width: 0; }
+  .filters-inline .field { min-width: 0; }
+  .filters-inline .btn { white-space: nowrap; }
+  .card-flush:has(.table-blog) { background: transparent; border: 0; box-shadow: none; }
+  .table-blog, .table-blog tbody { display: block; }
+  .table-blog tr { display: grid; grid-template-columns: 76px max-content 1fr; gap: 4px 10px; margin-bottom: 12px; padding: 14px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 10px 24px -20px rgba(60,33,12,.5); }
+  .table-blog td { display: block; padding: 0; border: 0; background: transparent !important; }
+  .table-blog td::before { display: none !important; }
+  .table-blog .td-thumb { grid-column: 1; grid-row: 1 / span 2; }
+  .table-blog .thumb { width: 76px; height: 76px; object-fit: cover; border-radius: 12px; }
+  .table-blog td[data-label="Article"] { grid-column: 2 / -1; grid-row: 1; font-weight: 700; line-height: 1.3; }
+  .table-blog td[data-label="Article"] .sub { display: block; font-weight: 400; font-size: .76rem; color: var(--muted); margin-top: 3px; overflow-wrap: anywhere; }
+  .table-blog td[data-label="Category"] { grid-column: 2 / -1; grid-row: 2; font-size: .86rem; color: var(--ink-2); align-self: end; }
+  .table-blog td[data-label="Status"] { grid-column: 1 / 3; grid-row: 3; margin-top: 10px; justify-self: start; }
+  .table-blog td[data-label="Publication"] { grid-column: 3; grid-row: 3; margin-top: 10px; font-size: .8rem; align-self: center; justify-self: end; }
+  .table-blog td[data-label="Views"] { grid-column: 1 / -1; grid-row: 4; font-size: .8rem; color: var(--muted); margin-top: 4px; }
+  .table-blog td[data-label="Views"]::after { content: " views"; }
+  .table-blog td.actions { grid-column: 1 / -1; grid-row: 5; display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; padding-top: 10px; border-top: 1px dashed var(--line); }
+}
+@media (max-width: 640px) { .topbar-actions .btn-label, .page-actions .btn-label, .btn-label { display: none; } }
