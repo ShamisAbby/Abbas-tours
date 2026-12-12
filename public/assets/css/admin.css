@@ -581,3 +581,16 @@ html, body { max-width: 100%; overflow-x: clip; }
   .table-blog td.actions { grid-column: 1 / -1; grid-row: 5; display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; padding-top: 10px; border-top: 1px dashed var(--line); }
 }
 @media (max-width: 640px) { .topbar-actions .btn-label, .page-actions .btn-label, .btn-label { display: none; } }
+
+/* ---------------- Blog taxonomy ---------------- */
+.tx-row { padding: 14px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 14px; background: #fbf8f4; display: grid; gap: 10px; }
+.tx-row .field { margin: 0; min-width: 0; }
+.tx-main { display: grid; grid-template-columns: minmax(0, 1fr) 84px; gap: 10px; }
+.tx-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.tx-foot .muted { overflow-wrap: anywhere; min-width: 0; }
+.tx-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.tx-new { background: #fff; border-style: dashed; }
+.tx-tags { display: grid; gap: 8px; }
+.tx-tag { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; align-items: center; gap: 8px; }
+.tx-tag input { min-width: 0; }
+.tx-count { min-width: 26px; text-align: center; padding: 3px 8px; border-radius: 999px; background: #fff0e6; color: var(--brand); font-size: .78rem; font-weight: 700; }
