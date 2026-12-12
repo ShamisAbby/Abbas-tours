@@ -11,8 +11,9 @@ $tourOpts = ['' => 'General (no tour)'] + $tours->pluck('title', 'id')->all();
 <nav class="tabs">
   @foreach (['pending' => 'Pending', 'approved' => 'Approved', 'rejected' => 'Rejected', 'all' => 'All'] as $k => $l)<a href="{!! url('admin/reviews?status=' . $k) !!}" class="{!! $status === $k ? 'is-active' : '' !!}">{!! $l !!} @if ($k !== 'all')<span class="count">{!! (int) ($counts[$k] ?? 0) !!}</span>@endif</a>@endforeach
 </nav>
-<details id="add-review" class="card" style="margin-bottom:18px">
-  <summary class="card-title" style="cursor:pointer">Add a review received from a real customer</summary>
+<details id="add-review" class="card new-cat">
+  <summary><span class="nc-plus">{!! icon('plus', 'icon icon-sm') !!}</span><span class="nc-text"><strong>Add a review</strong><small>Received from a real customer</small></span><span class="nc-chev">{!! icon('chevron-down', 'icon icon-sm') !!}</span></summary>
+  <div class="nc-body">
   <p class="muted small">Only add genuine customer feedback (for example received by email). New reviews start as pending.</p>
   <form method="post" action="{!! url('admin/reviews') !!}" class="form-grid">
     @csrf
@@ -25,6 +26,7 @@ $tourOpts = ['' => 'General (no tour)'] + $tours->pluck('title', 'id')->all();
     {!! f_text('travel_month', 'Travel month', '', ['placeholder' => 'e.g. März 2026']) !!}
     <div class="form-actions full"><button class="btn btn-primary">Add review</button></div>
   </form>
+  </div>
 </details>
 @if ($rows->isNotEmpty())
 <div class="grid">

@@ -2,7 +2,10 @@
 
 @section('content')
 <datalist id="faq-groups">@foreach ($groups as $g)<option value="{{ $g }}">@endforeach</datalist>
-<details class="card" style="margin-bottom:18px"><summary class="card-title" style="cursor:pointer">{!! icon('plus', 'icon icon-sm') !!} New question</summary><div style="margin-top:14px">@include('admin.faqs._form', ['f' => new \App\Models\Faq(['group_name' => 'Allgemein', 'sort_order' => count($rows), 'is_visible' => true])])</div></details>
+<details class="card new-cat">
+  <summary><span class="nc-plus">{!! icon('plus', 'icon icon-sm') !!}</span><span class="nc-text"><strong>New question</strong><small>Shown on the FAQ page of the website</small></span><span class="nc-chev">{!! icon('chevron-down', 'icon icon-sm') !!}</span></summary>
+  <div class="nc-body">@include('admin.faqs._form', ['f' => new \App\Models\Faq(['group_name' => 'Allgemein', 'sort_order' => count($rows), 'is_visible' => true])])</div>
+</details>
 @php $current = null; @endphp
 @foreach ($rows as $f)
 @if ($f['group_name'] !== $current) @php $current = $f['group_name']; @endphp<h2 class="section-title" style="margin-top:20px">{{ $current ?: 'Allgemein' }}</h2>@endif

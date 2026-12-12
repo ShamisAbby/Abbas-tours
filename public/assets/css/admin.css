@@ -543,3 +543,4 @@ html, body { max-width: 100%; overflow-x: clip; }
 .new-cat[open] .nc-chev { transform: rotate(180deg); }
 .new-cat[open] > summary { border-bottom: 1px solid var(--line); }
 .new-cat .nc-body { padding: 20px; }
+.new-cat .nc-body > .muted { margin-top: 0; }
