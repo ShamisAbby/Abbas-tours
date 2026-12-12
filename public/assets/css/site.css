@@ -1373,3 +1373,12 @@ h1, h2, h3, h4, h5, h6, .hero-title, .page-title, .h-display, .tour-title, .dest
 .booking .form-grid { clear: both; width: 100%; }
 @media (max-width: 640px) { .wizard-actions .btn { width: 100%; justify-content: center; } .wizard-actions .btn-primary { order: -1; } }
 .prose + .section-head, .prose ~ .section-head { margin-top: 56px; }
+
+/* ---- Mobile overflow fixes: nothing may be wider than the screen ---- */
+html, body { max-width: 100%; overflow-x: clip; }
+.site-header { left: 0; right: 0; width: 100%; max-width: 100vw; }
+.site-header .brand { min-width: 0; max-width: calc(100vw - 150px); }
+.hero, .hero-inner, section { max-width: 100%; }
+.hero { overflow: clip; }
+.hero-tours-track { grid-auto-columns: minmax(min(420px, 100%), 82%); }
+@media (max-width: 640px) { .hero-tours-track { grid-auto-columns: 100%; } .dot-map { max-width: 100%; overflow: clip; } }
