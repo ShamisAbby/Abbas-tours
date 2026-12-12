@@ -1367,3 +1367,8 @@ h1, h2, h3, h4, h5, h6, .hero-title, .page-title, .h-display, .tour-title, .dest
 .tour-tabs[data-indicator] { position: sticky; top: 92px; }
 @media (max-width: 900px) { .tour-tabs[data-indicator] { top: 72px; } }
 .tour-tabs .tab-ind { display: none; }
+
+/* Booking wizard: a floated legend made grid blocks (step 2 fields) squeeze beside it. */
+.booking legend { float: none; display: block; width: 100%; padding: 0; margin: 0 0 6px; }
+.booking .form-grid { clear: both; width: 100%; }
+@media (max-width: 640px) { .wizard-actions .btn { width: 100%; justify-content: center; } .wizard-actions .btn-primary { order: -1; } }
