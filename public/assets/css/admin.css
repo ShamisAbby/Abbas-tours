@@ -468,3 +468,43 @@ html, body { max-width: 100%; overflow-x: clip; }
   .map-box { height: 240px; }
   .card-head { flex-wrap: wrap; gap: 8px; }
 }
+
+/* ---------------- Bookings list ---------------- */
+.field-toggle { display: none; }
+.table-bookings tbody tr { transition: background .2s; }
+.table-bookings tbody tr:hover { background: #fbf7f3; }
+.table-bookings .row-link { font-weight: 700; letter-spacing: .01em; }
+.table-bookings tr.is-unread .row-link::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 8px; border-radius: 50%; background: var(--brand); vertical-align: middle; }
+@media (max-width: 960px) {
+  .filters.collapsible { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .filters.collapsible .field { min-width: 0; }
+  .filters.collapsible .field-grow { grid-column: 1 / -1; }
+  .filters.collapsible .field-toggle { display: block; }
+  .filters.collapsible .field-toggle .btn, .filters.collapsible .field-submit .btn { width: 100%; justify-content: center; }
+  .filters.collapsible .field:not(.field-grow):not(.field-toggle):not(.field-submit) { display: none; }
+  .filters.collapsible.is-open .field:not(.field-grow):not(.field-toggle):not(.field-submit) { display: block; }
+  .filters.collapsible .field-submit { grid-column: auto; }
+
+  /* each booking becomes a compact card */
+  .card-flush:has(.table-bookings) { background: transparent; border: 0; box-shadow: none; }
+  .table-bookings, .table-bookings tbody { display: block; }
+  .table-bookings tr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 12px; padding: 16px 16px 14px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 10px 24px -20px rgba(60,33,12,.5); }
+  .table-bookings tr.is-unread { border-left: 4px solid var(--brand); }
+  .table-bookings td { display: block; padding: 0; border: 0; }
+  .table-bookings td::before { display: none !important; }
+  .table-bookings td[data-label="Reference"] { order: 1; flex: 1 1 0; font-size: 1rem; }
+  .table-bookings td[data-label="Status"] { order: 2; }
+  .table-bookings td[data-label="Customer"] { order: 3; flex: 0 0 100%; font-weight: 600; margin-top: 6px; }
+  .table-bookings td[data-label="Customer"] .sub { display: block; font-weight: 400; color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+  .table-bookings td[data-label="Experience"] { order: 4; flex: 0 0 100%; color: var(--ink-2); font-size: .92rem; }
+  .table-bookings td[data-label="Travel date"], .table-bookings td[data-label="Pax"], .table-bookings td[data-label="Estimate"] { order: 5; display: inline-flex; align-items: center; gap: 6px; font-size: .84rem; font-weight: 600; padding: 4px 11px; border-radius: 999px; background: var(--bg); margin-top: 8px; }
+  .table-bookings td[data-label="Pax"]::after { content: "guests"; font-weight: 500; color: var(--muted); }
+  .table-bookings td[data-label="Requested"] { order: 6; flex: 0 0 100%; font-size: .78rem; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+}
+@media (min-width: 961px) { .filters.collapsible .field { min-width: 120px; } .filters.collapsible .field-grow { flex: 1 1 200px; } .filters.collapsible > .cs { flex: 0 1 150px; } }
+@media (max-width: 960px) {
+  .table-bookings tr.is-unread { background: #fffaf6; }
+  .table-bookings tr.is-unread td { background: transparent !important; }
+  .table-bookings tr.is-unread .row-link::after { display: none; }
+}
+.table-bookings .row-link { white-space: nowrap; }
