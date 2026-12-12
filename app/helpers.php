@@ -359,3 +359,26 @@ function quill_assets(): HtmlString
 {
     return new HtmlString('<link rel="stylesheet" href="'.vasset('vendor/quill.snow.css').'"><script src="'.vasset('vendor/quill.min.js').'"></script>');
 }
+
+if (! function_exists('favicon_url')) {
+    /** Favicon: the uploaded favicon, else the company logo, else the built-in icon. */
+    function favicon_url(): string
+    {
+        $f = \App\Services\Settings::get('favicon') ?: \App\Services\Settings::get('company_logo');
+
+        return $f ? media_url($f) : vasset('img/favicon.svg');
+    }
+}
+
+if (! function_exists('admin_mark')) {
+    /** Square brand mark for the admin: the company logo on a cream tile, or the sun icon. */
+    function admin_mark(): string
+    {
+        $logo = \App\Services\Settings::get('company_logo');
+        if ($logo) {
+            return '<span class="sb-mark has-logo"><img src="'.e(media_url($logo)).'" alt=""></span>';
+        }
+
+        return '<span class="sb-mark">'.icon('sun').'</span>';
+    }
+}

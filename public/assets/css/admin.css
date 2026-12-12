@@ -442,3 +442,8 @@ form > .tabs button.is-active .count { background: rgba(255, 255, 255, .25); }
 .picker-item span { padding: 7px 9px; font-size: .78rem; color: var(--ink-2); }
 @media (max-width: 640px) { .dialog-panel.is-wide { height: 92vh; padding: 18px; } .picker-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); } .picker-item img { height: 96px; } }
 .picker-more { grid-column: 1 / -1; text-align: center; padding: 8px 0; }
+
+/* Company logo as admin brand mark */
+.sb-mark.has-logo { background: #fff0e6; padding: 4px; width: 46px; height: 46px; border-radius: 12px; }
+.sb-mark.has-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.auth-box .sb-mark.has-logo { width: 64px; height: 64px; padding: 6px; }

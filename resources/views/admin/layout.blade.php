@@ -51,7 +51,7 @@ $nav = [
 <meta name="robots" content="noindex, nofollow">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <title>{{ ($title ?? 'Dashboard') . ' · Admin · ' . $company }}</title>
-<link rel="icon" href="{!! vasset('img/favicon.svg') !!}">
+<link rel="icon" href="{{ favicon_url() }}">
 <link rel="stylesheet" href="{!! vasset('css/cselect.css') !!}">
 <link rel="stylesheet" href="{!! vasset('css/admin.css') !!}">
 @yield('head')
@@ -59,7 +59,7 @@ $nav = [
 <body x-data="admin()" @keydown.escape.window="closeAll()">
 <div class="shell">
   <aside class="sidebar" :class="{ 'is-open': moreOpen }">
-    <a class="sb-brand" href="{!! url('admin') !!}"><span class="sb-mark">{!! icon('sun') !!}</span><span><strong>{{ $company }}</strong><small>Admin dashboard</small></span></a>
+    <a class="sb-brand" href="{!! url('admin') !!}">{!! admin_mark() !!}<span><strong>{{ $company }}</strong><small>Admin dashboard</small></span></a>
     <nav class="sb-nav" aria-label="Admin navigation" data-sb-nav>
       @foreach (array_filter(array_map(fn ($items) => array_filter($items, fn ($i) => $i[3] === null || admin_can($i[3])), $nav)) as $group => $items)
         @if ($group)<p class="sb-group">{{ $group }}</p>@endif

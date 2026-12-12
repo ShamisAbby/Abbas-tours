@@ -28,7 +28,7 @@ $noindex = seo()->get('noindex') || ! app()->isProduction();
 <meta name="twitter:image" content="{{ seo()->image() }}">
 @if ($v = Settings::get('google_site_verification'))<meta name="google-site-verification" content="{{ $v }}">@endif
 <meta name="theme-color" content="#ba6827">
-<link rel="icon" href="{{ Settings::get('favicon') ? media_url(Settings::get('favicon')) : vasset('img/favicon.svg') }}">
+<link rel="icon" href="{{ favicon_url() }}">
 <link rel="preload" href="{!! url('assets/fonts/bebas-neue-latin.woff2') !!}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{!! url('assets/fonts/urbanist-latin.woff2') !!}" as="font" type="font/woff2" crossorigin>
 @if (is_file(public_path('assets/fonts/sherborne-medium-display.woff2')))
