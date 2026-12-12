@@ -447,3 +447,24 @@ form > .tabs button.is-active .count { background: rgba(255, 255, 255, .25); }
 .sb-mark.has-logo { background: #fff0e6; padding: 4px; width: 46px; height: 46px; border-radius: 12px; }
 .sb-mark.has-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .auth-box .sb-mark.has-logo { width: 64px; height: 64px; padding: 6px; }
+
+/* ---- Mobile robustness: wide content (charts, map, tables) must never stretch the layout ---- */
+html, body { max-width: 100%; overflow-x: clip; }
+.shell, .main, .content { min-width: 0; max-width: 100%; }
+.content > *, .grid-2 > *, .grid-3 > *, .split > *, .card, .card-body { min-width: 0; max-width: 100%; }
+.chart-box, .map-box { min-width: 0; max-width: 100%; overflow: hidden; }
+.chart-box canvas { max-width: 100% !important; }
+.map-box svg { max-width: 100%; }
+.table-wrap { max-width: 100%; }
+@media (max-width: 960px) {
+  .grid-2, .grid-3, .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .main { width: 100%; }
+}
+@media (max-width: 520px) {
+  .content { padding-left: 12px; padding-right: 12px; }
+  .stat-grid, .stats { gap: 10px; }
+  .stat-card { padding: 14px; }
+  .chart-box { height: 220px; }
+  .map-box { height: 240px; }
+  .card-head { flex-wrap: wrap; gap: 8px; }
+}
