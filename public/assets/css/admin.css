@@ -508,3 +508,25 @@ html, body { max-width: 100%; overflow-x: clip; }
   .table-bookings tr.is-unread .row-link::after { display: none; }
 }
 .table-bookings .row-link { white-space: nowrap; }
+
+/* ---------------- Tours list ---------------- */
+.table-tours tbody tr:hover { background: #fbf7f3; }
+@media (max-width: 960px) {
+  .card-flush:has(.table-tours) { background: transparent; border: 0; box-shadow: none; }
+  .table-tours, .table-tours tbody { display: block; }
+  .table-tours tr { display: grid; grid-template-columns: 76px max-content max-content 1fr; gap: 4px 10px; margin-bottom: 12px; padding: 14px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 10px 24px -20px rgba(60,33,12,.5); }
+  .table-tours td { display: block; padding: 0; border: 0; background: transparent !important; }
+  .table-tours td::before { display: none !important; }
+  .table-tours .td-thumb { grid-column: 1; grid-row: 1 / span 3; }
+  .table-tours .thumb { width: 76px; height: 76px; object-fit: cover; border-radius: 12px; }
+  .table-tours td[data-label="Tour"] { grid-column: 2 / -1; grid-row: 1; font-weight: 700; font-size: 1rem; line-height: 1.3; }
+  .table-tours td[data-label="Tour"] .sub { display: block; font-weight: 400; font-size: .76rem; color: var(--muted); margin-top: 3px; overflow-wrap: anywhere; }
+  .table-tours td[data-label="Category"] { grid-column: 2 / -1; grid-row: 2; font-size: .86rem; color: var(--ink-2); }
+  .table-tours td[data-label="Price"] { grid-column: 2 / -1; grid-row: 3; font-size: .86rem; font-weight: 600; align-self: end; }
+  .table-tours td[data-label="Verification"], .table-tours td[data-label="Status"], .table-tours td[data-label="Views"] { grid-row: 4; margin-top: 10px; display: flex; align-items: center; justify-self: start; }
+  .table-tours td[data-label="Verification"] { grid-column: 1 / 3; }
+  .table-tours td[data-label="Status"] { grid-column: 3; }
+  .table-tours td[data-label="Views"] { grid-column: 4; font-size: .8rem; color: var(--muted); justify-self: end; }
+  .table-tours td[data-label="Views"]::after { content: "views"; margin-left: 4px; }
+  .table-tours td.actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+}
