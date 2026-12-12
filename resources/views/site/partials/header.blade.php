@@ -16,7 +16,13 @@ $renderLink = function (array $item): string {
 @endphp
 <header class="site-header" :class="{ 'is-stuck': scrolled }">
   @if ($topbar)
-  <div class="topbar container"><span>{{ $topbar }}</span>@if ($l = Settings::get('topbar_link')) <a href="{{ link_url($l) }}">{{ Settings::get('topbar_link_label') ?: 'Mehr erfahren' }}</a>@endif</div>
+  <div class="topbar" x-data="{ open: true, init() { try { this.open = ! sessionStorage.getItem('topbar-closed'); } catch (e) {} }, close() { this.open = false; try { sessionStorage.setItem('topbar-closed', '1'); } catch (e) {} } }" x-show="open" x-cloak>
+    <div class="topbar-in">
+      <span class="topbar-text">{!! icon('star', 'icon icon-xs') !!}<span>{{ $topbar }}</span></span>
+      @if ($l = Settings::get('topbar_link'))<a class="topbar-link" href="{{ link_url($l) }}">{{ Settings::get('topbar_link_label') ?: 'Mehr erfahren' }} {!! icon('arrow-right', 'icon icon-xs') !!}</a>@endif
+    </div>
+    <button type="button" class="topbar-x" @click="close()" aria-label="Hinweis schließen">{!! icon('x', 'icon icon-xs') !!}</button>
+  </div>
   @endif
   <div class="container">
     <nav class="nav-card" aria-label="Hauptnavigation">

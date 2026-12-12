@@ -1382,3 +1382,14 @@ html, body { max-width: 100%; overflow-x: clip; }
 .hero { overflow: clip; }
 .hero-tours-track { grid-auto-columns: minmax(min(420px, 100%), 82%); }
 @media (max-width: 640px) { .hero-tours-track { grid-auto-columns: 100%; } .dot-map { max-width: 100%; overflow: clip; } }
+
+/* ---------------- Announcement bar ---------------- */
+.site-header .topbar { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; padding: 9px 48px; background: linear-gradient(90deg, #8f4d1a, #ba6827 50%, #8f4d1a); color: #fff; font-size: .9rem; line-height: 1.35; letter-spacing: .01em; }
+.topbar-in { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 14px; text-align: center; }
+.topbar-text { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
+.topbar-text .icon { color: #ffd9b3; flex: none; }
+.site-header .topbar .topbar-link { display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px; border-radius: 999px; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35); color: #fff; font-weight: 600; font-size: .84rem; text-decoration: none; white-space: nowrap; transition: background .25s, color .25s; }
+.site-header .topbar .topbar-link:hover { background: #fff; color: #8f4d1a; }
+.topbar-x { position: absolute; right: max(12px, calc((100vw - var(--container)) / 2 + 8px)); top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 50%; background: transparent; color: rgba(255,255,255,.85); cursor: pointer; transition: background .2s; }
+.topbar-x:hover { background: rgba(255,255,255,.2); color: #fff; }
+@media (max-width: 640px) { .site-header .topbar { padding: 8px 40px 8px 14px; font-size: .82rem; } .topbar-x { right: 8px; } }
