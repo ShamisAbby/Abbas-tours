@@ -530,3 +530,16 @@ html, body { max-width: 100%; overflow-x: clip; }
   .table-tours td[data-label="Views"]::after { content: "views"; margin-left: 4px; }
   .table-tours td.actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
 }
+
+/* ---------------- New category disclosure ---------------- */
+.new-cat { margin-bottom: 18px; padding: 0; overflow: hidden; }
+.new-cat > summary { list-style: none; display: flex; align-items: center; gap: 14px; padding: 16px 20px; cursor: pointer; transition: background .2s; }
+.new-cat > summary::-webkit-details-marker { display: none; }
+.new-cat > summary:hover { background: #fbf7f3; }
+.new-cat .nc-plus { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 12px; background: var(--brand); color: #fff; }
+.new-cat .nc-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.new-cat .nc-text small { color: var(--muted); font-size: .84rem; }
+.new-cat .nc-chev { color: var(--muted); transition: transform .25s; }
+.new-cat[open] .nc-chev { transform: rotate(180deg); }
+.new-cat[open] > summary { border-bottom: 1px solid var(--line); }
+.new-cat .nc-body { padding: 20px; }

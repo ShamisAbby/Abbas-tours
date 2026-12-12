@@ -2,7 +2,10 @@
 
 @section('content')
 @php use App\Models\Tour as Catalog; @endphp
-<details class="card" style="margin-bottom:18px"><summary class="card-title" style="cursor:pointer">{!! icon('plus', 'icon icon-sm') !!} New category</summary><div style="margin-top:14px">@include('admin.categories._form', ['c' => new \App\Models\Category(['region' => 'zanzibar', 'sort_order' => count($rows), 'is_visible' => true])])</div></details>
+<details class="card new-cat">
+  <summary><span class="nc-plus">{!! icon('plus', 'icon icon-sm') !!}</span><span class="nc-text"><strong>New category</strong><small>Group tours on the website, e.g. "Boat trips"</small></span><span class="nc-chev">{!! icon('chevron-down', 'icon icon-sm') !!}</span></summary>
+  <div class="nc-body">@include('admin.categories._form', ['c' => new \App\Models\Category(['region' => 'zanzibar', 'sort_order' => count($rows), 'is_visible' => true])])</div>
+</details>
 <div class="card card-flush">
   <table class="table table-stack">
     <thead><tr><th>Category</th><th>Region</th><th>Tours</th><th>Visible</th><th></th></tr></thead>
