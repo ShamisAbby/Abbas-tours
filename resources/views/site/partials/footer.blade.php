@@ -13,27 +13,6 @@ $socials = array_filter([
 ]);
 @endphp
 <footer class="site-footer">
-  <div class="container">
-    <section class="newsletter" id="newsletter" aria-labelledby="nl-title">
-      <div class="newsletter-copy">
-        <p class="eyebrow">Reisetipps & Neuigkeiten</p>
-        <h2 id="nl-title">Newsletter</h2>
-        <p>Neue Ausflüge, Safari-Tipps und Insider-Wissen zu Sansibar &amp; Tansania – selten, persönlich und jederzeit abbestellbar.</p>
-      </div>
-      <form class="newsletter-form" method="post" action="{!! url('newsletter') !!}">
-        @csrf{!! form_guard() !!}
-        <input type="hidden" name="source" value="footer">
-        @if ($m = session('nl_ok'))<div class="alert alert-success" role="status">{!! icon('check') !!}<span>{{ $m }}</span></div>@endif
-        @if ($m = session('nl_err'))<div class="alert alert-error" role="alert">{!! icon('alert') !!}<span>{{ $m }}</span></div>@endif
-        <div class="newsletter-row">
-          <label class="sr-only" for="nl-email">E-Mail-Adresse</label>
-          <input id="nl-email" type="email" name="email" required maxlength="190" autocomplete="email" placeholder="Ihre E-Mail-Adresse">
-          <button type="submit" class="btn btn-primary">Anmelden {!! icon('arrow-right', 'icon icon-sm') !!}</button>
-        </div>
-        <label class="newsletter-consent"><input type="checkbox" name="consent" value="1" required><span>Ich möchte den Newsletter erhalten und habe die <a href="{!! url('datenschutz') !!}">Datenschutzerklärung</a> gelesen. Die Anmeldung wird per E-Mail bestätigt.</span></label>
-      </form>
-    </section>
-  </div>
   <div class="container footer-grid">
     <div class="footer-brand">
       <a class="brand brand-light" href="{!! url('/') !!}">

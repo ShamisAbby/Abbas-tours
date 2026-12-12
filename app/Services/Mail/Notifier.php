@@ -57,11 +57,6 @@ final class Notifier
         return Mailer::send($i->email, $mail, 'inquiry_reply', 'inquiry', $i->id);
     }
 
-    public static function newsletterConfirm(\App\Models\Subscriber $s): array
-    {
-        return Mailer::send($s->email, new BrandedMail('Bitte bestätigen Sie Ihre Newsletter-Anmeldung', 'newsletter_confirm', ['confirmUrl' => url('newsletter/bestaetigen/'.$s->token), 'preheader' => 'Ein Klick, und Sie sind dabei.']), 'newsletter_confirm', 'subscriber', $s->id);
-    }
-
     // ---------- Staff (English) ----------
 
     public static function staffNewBooking(Booking $b): void

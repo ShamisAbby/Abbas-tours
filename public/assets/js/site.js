@@ -211,27 +211,3 @@ document.addEventListener('alpine:init', () => {
   });
 })();
 
-/* Newsletter form: pages may be cached, so fetch a fresh CSRF token + time stamp when the footer comes near view. */
-(function () {
-  const form = document.querySelector('.newsletter-form');
-  if (!form) return;
-  let ready = null;
-  const prepare = () => ready || (ready = fetch((window.APP_BASE || '') + '/api/csrf', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
-    .then((r) => r.json())
-    .then((d) => {
-      const set = (n, v) => { let i = form.querySelector('[name="' + n + '"]'); if (!i) { i = document.createElement('input'); i.type = 'hidden'; i.name = n; form.appendChild(i); } i.value = v; };
-      set('_token', d.token); set('_ts', d.stamp); form._at = Date.now();
-    }).catch(() => { ready = null; }));
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { prepare(); o.disconnect(); } }, { rootMargin: '600px' }).observe(form);
-  } else { prepare(); }
-  form.addEventListener('focusin', prepare);
-  form.addEventListener('submit', (e) => {
-    if (form._ok) return;
-    e.preventDefault();
-    prepare().then(() => {
-      const wait = Math.max(0, 3200 - (Date.now() - (form._at || Date.now())));
-      setTimeout(() => { form._ok = true; form.submit(); }, wait);
-    });
-  });
-})();

@@ -9,7 +9,6 @@ use App\Http\Controllers\Site\BlogController;
 use App\Http\Controllers\Site\BookingController;
 use App\Http\Controllers\Site\HomeController;
 use App\Http\Controllers\Site\InquiryController;
-use App\Http\Controllers\Site\NewsletterController;
 use App\Http\Controllers\Site\PageController;
 use App\Http\Controllers\Site\SystemController;
 use App\Http\Controllers\Site\TourController;
@@ -39,11 +38,6 @@ Route::get('/haeufige-fragen', [PageController::class, 'faq'])->name('faq');
 Route::get('/kontakt', [InquiryController::class, 'contact'])->name('contact');
 Route::post('/kontakt', [InquiryController::class, 'submitContact'])->name('contact.store')->middleware('throttle:public-forms');
 Route::post('/angebot', [InquiryController::class, 'submitQuote'])->name('quote.store')->middleware('throttle:public-forms');
-
-// Newsletter (double opt-in)
-Route::post('/newsletter', [NewsletterController::class, 'subscribe'])->name('newsletter.subscribe')->middleware('throttle:public-forms');
-Route::get('/newsletter/bestaetigen/{token}', [NewsletterController::class, 'confirm'])->name('newsletter.confirm');
-Route::get('/newsletter/abmelden/{token}', [NewsletterController::class, 'unsubscribe'])->name('newsletter.unsubscribe');
 
 // Booking wizard and status tracking
 Route::get('/buchen', [BookingController::class, 'create'])->name('booking.create');

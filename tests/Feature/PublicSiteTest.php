@@ -100,18 +100,4 @@ class PublicSiteTest extends TestCase
         $this->get('/robots.txt')->assertOk()->assertSee('Disallow: /');
     }
 
-    public function test_newsletter_double_opt_in_flow(): void
-    {
-        $this->get('/')->assertOk()->assertSee('id="newsletter"', false);
-        // Bots (no valid time stamp) get a fake success and nothing is stored.
-        $this->post('/newsletter', ['email' => 'bot@example.com', 'consent' => '1'])->assertRedirect();
-        $this->assertDatabaseMissing('subscribers', ['email' => 'bot@example.com']);
-
-        $sub = \App\Models\Subscriber::query()->create(['email' => 'a@example.com', 'token' => 'tok123', 'status' => 'pending']);
-        $this->get('/newsletter/bestaetigen/tok123')->assertRedirect('/');
-        $this->assertSame('confirmed', $sub->fresh()->status);
-        $this->get('/newsletter/abmelden/tok123')->assertRedirect('/');
-        $this->assertSame('unsubscribed', $sub->fresh()->status);
-        $this->get('/newsletter/bestaetigen/nope')->assertRedirect('/')->assertSessionHas('error');
-    }
 }

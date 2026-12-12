@@ -41,12 +41,6 @@ Route::prefix('admin')->name('admin.')->middleware(AdminLocale::class)->group(fu
             Route::post('/{inquiry}/delete', 'destroy')->name('destroy');
         });
 
-        Route::prefix('newsletter')->name('subscribers.')->middleware('admin.can:inquiries')->controller(A\SubscriberController::class)->group(function () {
-            Route::get('/', 'index')->name('index');
-            Route::get('/export', 'export')->name('export');
-            Route::post('/{subscriber}/delete', 'destroy')->name('destroy');
-        });
-
         Route::prefix('reviews')->name('reviews.')->middleware('admin.can:reviews')->controller(A\ReviewController::class)->group(function () {
             Route::get('/', 'index')->name('index');
             Route::post('/', 'store')->name('store');

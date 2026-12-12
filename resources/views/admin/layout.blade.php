@@ -16,7 +16,6 @@ $nav = [
         ['/admin/bookings', 'Bookings', 'calendar', 'bookings', $counts['bookings']],
         ['/admin/inquiries', 'Inquiries', 'inbox', 'inquiries', $counts['inquiries']],
         ['/admin/reviews', 'Reviews', 'star', 'reviews', $counts['reviews']],
-        ['/admin/newsletter', 'Newsletter', 'mail', 'inquiries', null],
     ],
     'Catalogue' => [
         ['/admin/tours', 'Tours & safaris', 'compass', 'tours', null],
