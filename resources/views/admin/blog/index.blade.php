@@ -5,7 +5,7 @@
 @endsection
 
 @section('content')
-<nav class="tabs">@foreach (['' => 'All', 'published' => 'Published', 'scheduled' => 'Scheduled', 'draft' => 'Drafts'] as $k => $l)<a href="{!! url('admin/blog' . ($k ? '?status=' . $k : '')) !!}" class="{!! $status === $k ? 'is-active' : '' !!}">{!! $l !!}</a>@endforeach</nav>
+<nav class="tabs">@foreach (['' => 'All', 'published' => 'Published', 'scheduled' => 'Scheduled', 'draft' => 'Drafts'] as $k => $l)<a href="{!! url('admin/blog' . ($k ? '?status=' . $k : '')) !!}" class="{!! $status === $k ? 'is-active' : '' !!}">{!! $l !!}<span class="count">{!! (int) ($counts[$k] ?? 0) !!}</span></a>@endforeach</nav>
 <form class="filters filters-inline" method="get">@if ($status)<input type="hidden" name="status" value="{{ $status }}">@endif<div class="field field-grow"><label>Search</label><input type="search" name="q" value="{{ request()->query('q') }}"></div><div class="field"><button class="btn btn-primary">Search</button></div></form>
 <div class="card card-flush">
   @if ($rows->isNotEmpty())

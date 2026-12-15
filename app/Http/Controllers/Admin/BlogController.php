@@ -26,7 +26,9 @@ class BlogController extends AdminController
             ->orderByRaw('COALESCE(published_at, created_at) DESC')
             ->paginate($this->perPage())->withQueryString();
 
-        return view('admin.blog.index', ['title' => 'Blog', 'rows' => $rows, 'status' => $status]);
+        $counts = ['' => BlogPost::query()->count()] + BlogPost::query()->selectRaw('status, COUNT(*) as n')->groupBy('status')->pluck('n', 'status')->all();
+
+        return view('admin.blog.index', ['title' => 'Blog', 'counts' => $counts, 'rows' => $rows, 'status' => $status]);
     }
 
     private function formData(): array

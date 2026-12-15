@@ -32,7 +32,9 @@ class TourController extends AdminController
             ->orderBy('tour_type')->orderBy('sort_order')->orderBy('title')
             ->paginate(30)->withQueryString();
 
-        return view('admin.tours.index', ['title' => 'Tours & safaris', 'rows' => $rows, 'filter' => $filter, 'categories' => Category::query()->orderBy('sort_order')->orderBy('name')->get(['id', 'name'])]);
+        $counts = ['' => Tour::query()->count(), 'published' => Tour::query()->public()->count(), 'draft' => Tour::query()->where('status', 'draft')->count(), 'unverified' => Tour::query()->whereNull('verified_at')->count(), 'featured' => Tour::query()->where('is_featured', true)->count()];
+
+        return view('admin.tours.index', ['title' => 'Tours & safaris', 'counts' => $counts, 'rows' => $rows, 'filter' => $filter, 'categories' => Category::query()->orderBy('sort_order')->orderBy('name')->get(['id', 'name'])]);
     }
 
     public function create(Request $r): View

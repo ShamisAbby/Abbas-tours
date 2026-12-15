@@ -6,7 +6,7 @@
 
 @section('content')
 <nav class="tabs">
-  @foreach (['' => 'All', 'published' => 'Live on website', 'draft' => 'Drafts', 'unverified' => 'Needs verification', 'featured' => 'Featured'] as $k => $l)<a href="{!! url('admin/tours' . ($k ? '?filter=' . $k : '')) !!}" class="{!! $filter === $k ? 'is-active' : '' !!}">{!! $l !!}</a>@endforeach
+  @foreach (['' => 'All', 'published' => 'Live on website', 'draft' => 'Drafts', 'unverified' => 'Needs verification', 'featured' => 'Featured'] as $k => $l)<a href="{!! url('admin/tours' . ($k ? '?filter=' . $k : '')) !!}" class="{!! $filter === $k ? 'is-active' : '' !!}">{!! $l !!}<span class="count">{!! (int) ($counts[$k] ?? 0) !!}</span></a>@endforeach
 </nav>
 <form class="filters collapsible" method="get" x-data="{ open: {!! request()->hasAny(['type','category']) ? 'true' : 'false' !!} }" :class="{ 'is-open': open }">
   @if ($filter)<input type="hidden" name="filter" value="{{ $filter }}">@endif

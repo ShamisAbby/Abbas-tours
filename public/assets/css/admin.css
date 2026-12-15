@@ -619,3 +619,6 @@ html, body { max-width: 100%; overflow-x: clip; }
 }
 
 .ua-t strong, .ua-t .sub { overflow-wrap: anywhere; word-break: normal; }
+
+.tabs .count { background: #ece6df; color: var(--ink-2); font-weight: 700; min-width: 22px; text-align: center; }
+.tabs a.is-active .count, .tabs button.is-active .count { background: var(--brand); color: #fff; }
