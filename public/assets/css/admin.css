@@ -622,3 +622,18 @@ html, body { max-width: 100%; overflow-x: clip; }
 
 .tabs .count { background: #ece6df; color: var(--ink-2); font-weight: 700; min-width: 22px; text-align: center; }
 .tabs a.is-active .count, .tabs button.is-active .count { background: var(--brand); color: #fff; }
+
+/* ---------------- Topbar: white bar + notification bell ---------------- */
+.topbar { background: #fff; backdrop-filter: none; border-bottom: 1px solid var(--line); box-shadow: 0 1px 0 rgba(60, 40, 20, .03); }
+.tb-bell { position: relative; }
+.bell-btn { position: relative; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; transition: background .2s, border-color .2s; }
+.bell-btn:hover { background: #fbf7f3; border-color: #e3d6c9; }
+.bell-btn .icon { width: 20px; height: 20px; }
+.bell-count { position: absolute; top: -5px; right: -5px; min-width: 19px; height: 19px; padding: 0 5px; display: grid; place-items: center; border-radius: 99px; background: var(--brand); color: #fff; font-style: normal; font-size: .68rem; font-weight: 700; border: 2px solid #fff; line-height: 1; }
+.bell-menu { min-width: 280px; }
+.bell-menu a span { flex: 1; }
+.bell-menu .badge { margin-left: auto; }
+.bell-empty { display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px 10px; color: var(--muted); }
+@media (max-width: 640px) { .bell-menu { position: fixed; left: 12px; right: 12px; top: 70px; min-width: 0; } }
+.bell-menu { min-width: 310px; }
+.bell-menu a span { white-space: nowrap; }

@@ -81,6 +81,19 @@ $nav = [
       </div>
       <div class="tb-actions">
         @yield('actions')
+        @php $alerts = array_filter([
+          ['Bookings waiting for review', 'admin/bookings', 'calendar', $counts['bookings']],
+          ['New inquiries', 'admin/inquiries', 'inbox', $counts['inquiries']],
+          ['Reviews to approve', 'admin/reviews', 'star', $counts['reviews']],
+        ], fn ($a) => $a[3] > 0); $alertTotal = array_sum(array_column($alerts, 3)); @endphp
+        <div class="tb-bell" x-data="{ open: false }" @click.outside="open = false">
+          <button type="button" class="bell-btn" @click="open = !open" aria-label="Notifications{!! $alertTotal ? ' (' . $alertTotal . ' new)' : '' !!}">{!! icon('bell') !!}@if ($alertTotal)<em class="bell-count">{!! $alertTotal > 99 ? '99+' : $alertTotal !!}</em>@endif</button>
+          <div class="menu bell-menu" x-show="open" x-cloak x-transition.origin.top.right>
+            <p class="menu-head"><strong>Notifications</strong><small>{!! $alertTotal ? $alertTotal . ' item' . ($alertTotal === 1 ? '' : 's') . ' need your attention' : 'You are all caught up' !!}</small></p>
+            @foreach ($alerts as [$label, $href, $ic, $n])<a href="{!! url($href) !!}">{!! icon($ic) !!} <span>{{ $label }}</span><em class="badge">{!! (int) $n !!}</em></a>@endforeach
+            @if (!$alerts)<p class="bell-empty">{!! icon('check') !!} Nothing new right now.</p>@endif
+          </div>
+        </div>
         <div class="tb-user" x-data="{ open: false }" @click.outside="open = false">
           <button type="button" class="avatar-btn" @click="open = !open" aria-label="Account menu">
             @if ($user['avatar'])<img src="{{ media_url($user['avatar']) }}" alt="">@else<span>{{ mb_strtoupper(mb_substr($user['name'], 0, 1)) }}</span>@endif

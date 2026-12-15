@@ -1,7 +1,7 @@
 @extends('admin.layout')
 
 @section('actions')
-<a class="btn btn-primary btn-sm" href="{!! url('admin/tours/create') !!}">{!! icon('plus', 'icon icon-sm') !!} New tour</a>
+<a class="btn btn-primary btn-sm" href="{!! url('admin/tours/create') !!}"> {!! icon('plus', 'icon icon-sm') !!}<span class="btn-label"> New tour</span></a>
 @endsection
 
 @section('content')
@@ -39,6 +39,6 @@
     @endforeach</tbody>
   </table></div>
   {{ $rows->links('admin.partials.pagination') }}
-  @else<div class="empty">{!! icon('compass') !!}<p>No tours found.</p><a class="btn btn-primary" href="{!! url('admin/tours/create') !!}">Create a tour</a></div>@endif
+  @else<div class="empty">{!! icon('compass') !!}<p>No tours found.</p><a class="btn btn-primary" href="{!! url('admin/tours/create') !!}"> Create a tour</a></div>@endif
 </div>
 @endsection
